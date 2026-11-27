@@ -1,104 +1,110 @@
 const characters = {
   athena: {
-    name: "雅典娜",
-    english: "Athena",
-    role: "智慧与技艺女神",
-    trait: "判断力",
-    alt: "雅典娜戴着青铜头盔，身旁栖着一只猫头鹰",
-    myth: "雅典娜是智慧、技艺与谋略的女神。据《书库》记载，她与波塞冬争夺阿提卡的守护权时，种下了一棵橄榄树。雅典最终以她命名。",
-    reason: "你常把看清局势当作行动的起点。遇到难题时，你愿意花力气梳理线索，再做一个经得起检验的决定。",
-    source: "伪阿波罗多洛斯《书库》3.14.1",
+    name: ["Athena", "雅典娜"],
+    role: ["Goddess of wisdom and craft", "智慧与技艺女神"],
+    alt: ["Athena in a bronze helmet, with an owl beside her", "雅典娜戴着青铜头盔，身旁栖着一只猫头鹰"],
+    myth: [
+      "When Poseidon and Athena laid claim to Attica, Athena planted an olive tree. The city took her name. In that old contest, the goddess of wisdom left behind something that could be tended.",
+      "波塞冬与雅典娜争夺阿提卡时，雅典娜种下了一棵橄榄树。雅典从此以她为名。这场古老的争执过去之后，智慧女神留下的东西，仍需要人年年照料。"
+    ],
+    reason: [
+      "You stay with a difficult thing long enough to see how it fits together. Once you see what matters, you know where to put your hands.",
+      "难事在你手里，往往会多留一会儿。等那些缠在一起的线慢慢松开，你就知道该从哪里着手。"
+    ],
+    source: ["Apollodorus, Library 3.14.1", "伪阿波罗多洛斯《书库》3.14.1"],
     sourceUrl: "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0548.tlg001.perseus-eng2/section%3A3.14.1/"
   },
   artemis: {
-    name: "阿尔忒弥斯",
-    english: "Artemis",
-    role: "狩猎与荒野女神",
-    trait: "自主",
-    alt: "阿尔忒弥斯披着深绿斗篷，林间有一只鹿",
-    myth: "阿尔忒弥斯是狩猎与荒野的女神，也是阿波罗的姐妹。《荷马颂歌》描绘她持金弓穿过风掠过的山脊和林地。一天的狩猎结束后，她回到德尔斐，带领众人起舞。",
-    reason: "你在意能否按自己的判断生活。外界越急着给出答案，你越愿意留一点距离，看看什么才值得答应。",
-    source: "《荷马颂歌》第 27 首",
+    name: ["Artemis", "阿尔忒弥斯"],
+    role: ["Goddess of the hunt and wilderness", "狩猎与荒野女神"],
+    alt: ["Artemis in a green cloak, with a deer in the woods", "阿尔忒弥斯披着深绿斗篷，林间有一只鹿"],
+    myth: [
+      "The hymn follows Artemis over windy ridges, her bow in hand. At the end of the hunt, Apollo’s sister sets aside her bow at Delphi and leads the dancing.",
+      "颂歌循着阿尔忒弥斯的足迹，走过风吹不息的山脊。狩猎结束后，这位阿波罗的姐妹回到德尔斐，放下弓箭，领着众人起舞。"
+    ],
+    reason: [
+      "You need some room to hear what you actually think. When the people around you hurry toward an answer, you can afford a little silence.",
+      "你愿意给自己留一点空地，好听清心里在想什么。旁人急着要一个答复时，你能让沉默再多待片刻。"
+    ],
+    source: ["Homeric Hymn 27", "《荷马颂歌》第 27 首"],
     sourceUrl: "https://adfonteslibrary.org/work-homeric-hymns"
   },
   hermes: {
-    name: "赫尔墨斯",
-    english: "Hermes",
-    role: "旅人与信使之神",
-    trait: "探索",
-    alt: "赫尔墨斯戴着有翼旅帽，远处是暮色中的海岸",
-    myth: "赫尔墨斯是诸神的信使，也是旅人与道路的守护神。《荷马颂歌》中，他初生便用龟壳做成里拉琴，后来把琴交给阿波罗，两位神明由此和解。",
-    reason: "陌生的线索常能勾起你的兴趣。你愿意先试一步，看看能否接通原本分开的人、想法或机会。",
-    source: "《荷马颂歌》第 4 首",
+    name: ["Hermes", "赫尔墨斯"],
+    role: ["God of travelers and messengers", "旅人与信使之神"],
+    alt: ["Hermes in a winged hat, with a darkening coast behind him", "赫尔墨斯戴着有翼旅帽，身后是渐暗的海岸"],
+    myth: [
+      "On the day he was born, Hermes made a lyre from a tortoise shell. He later gave it to Apollo, and an argument over stolen cattle ended in friendship. A fitting beginning for the god of roads and crossroads.",
+      "赫尔墨斯出生那天，便拿龟壳做了一把里拉琴。后来他把琴交给阿波罗，一场因失窃牛群而起的争执就此收场，两位神明成了朋友。道路与岔路口，从来是他熟悉的地方。"
+    ],
+    reason: [
+      "You are willing to follow an unfamiliar thread a little farther than most. Sometimes it leads to a person or possibility nobody thought to look for.",
+      "一条陌生的线索，你总愿意多追几步。偶尔，它会把你带到一个谁也没想过去找的人面前，或是一条尚未被留意的路上。"
+    ],
+    source: ["Homeric Hymn 4", "《荷马颂歌》第 4 首"],
     sourceUrl: "https://adfonteslibrary.org/work-homeric-hymns"
   },
   hestia: {
-    name: "赫斯提亚",
-    english: "Hestia",
-    role: "炉火与家宅女神",
-    trait: "照料",
-    alt: "赫斯提亚披着亚麻头巾，在炉火边静坐",
-    myth: "赫斯提亚守护家宅的炉火。古希腊人也在城邦的公共炉火中纪念她。《荷马颂歌》写到，人们在宴饮的开始和结束时，都向她献上一杯酒。",
-    reason: "你会留意谁在独自承担，以及什么承诺需要有人继续守着。对你来说，可靠是要靠日常行动积累的。",
-    source: "《荷马颂歌》第 29 首",
+    name: ["Hestia", "赫斯提亚"],
+    role: ["Goddess of hearth and home", "炉火与家宅女神"],
+    alt: ["Hestia in a linen veil, sitting beside a fire", "赫斯提亚披着亚麻头巾，在炉火旁静坐"],
+    myth: [
+      "Hestia kept the fire at the center of the home. The old hymn gives her the first and last libations at a gathering. She is there as people draw close and after they have gone.",
+      "赫斯提亚守着家中的炉火。旧日颂歌里，一席宴饮的第一杯与最后一杯都要献给她。人们围坐时她在，席散之后她也在。"
+    ],
+    reason: [
+      "You notice who has been carrying too much, and which small promises are easy to forget. People can settle a little when you are there.",
+      "你留意谁已经独自撑了太久，也记得那些容易被忘掉的小小约定。你在的时候，人便能稍稍安心。"
+    ],
+    source: ["Homeric Hymn 29", "《荷马颂歌》第 29 首"],
     sourceUrl: "https://adfonteslibrary.org/work-homeric-hymns"
   }
 };
 
 const questions = [
   {
-    theme: "理想",
-    title: "什么样的普通日子，会让你觉得过得很好？",
-    description: "想一想，忙完一天之后，哪件事最容易让你觉得值得。",
+    title: ["When the day is done, what makes you glad it was yours?", "一天将尽，什么会让你觉得今天过得好？"],
     options: [
-      ["athena", "终于把一件困扰很久的事想明白"],
-      ["hestia", "给重要的人留出时间，好好相处"],
-      ["hermes", "遇到新鲜的事，打破原有的惯性"],
-      ["artemis", "保留一段能完全按自己节奏度过的时间"]
+      ["athena", "Something that had puzzled me finally made sense.", "一件想了很久的事，终于有了眉目。"],
+      ["hestia", "I had time to sit with someone I care about.", "和在意的人好好坐了一会儿。"],
+      ["hermes", "Something unexpected broke up the old routine.", "一件意料之外的小事，让今天和昨天有了不同。"],
+      ["artemis", "Part of the day went entirely at my own pace.", "有一段时间，完全按自己的节奏度过。"]
     ]
   },
   {
-    theme: "愿景",
-    title: "想象三年后回看现在，你希望自己做成了什么？",
-    description: "生活不必彻底改变。以下哪一种进展最让你期待？",
+    title: ["Three years from now, what do you hope has taken root?", "三年之后，你希望什么已经在生活里扎下根？"],
     options: [
-      ["artemis", "让自己的时间与选择更由自己做主"],
-      ["hermes", "走进原本陌生的领域，打开新的可能"],
-      ["athena", "练成一项本领，能用它解决真正的问题"],
-      ["hestia", "和重要的人建立一段经得起变化的关系"]
+      ["artemis", "More say over what I do with my time.", "自己的时间，更多由自己作主。"],
+      ["hermes", "A life that has made room for something once unfamiliar.", "走进一个原先陌生的领域，在那里找到自己的位置。"],
+      ["athena", "A craft I can put to use when something needs mending.", "练成一门本领，遇到真问题时能用得上。"],
+      ["hestia", "A bond that holds even as our lives change.", "有一段关系，能和各自的生活一起经受变化。"]
     ]
   },
   {
-    theme: "使命",
-    title: "当身边的人遇到难处，你最愿意承担什么？",
-    description: "从你愿意认真做下去的事里，选出一件。",
+    title: ["When someone close to you is struggling, what do you offer first?", "身边有人遇到难处，你最愿意先做什么？"],
     options: [
-      ["hermes", "把他们和可能帮得上忙的人联系起来"],
-      ["athena", "一起把事情理清，找出可行的下一步"],
-      ["hestia", "先把眼前的事接过来，让对方有机会喘口气"],
-      ["artemis", "在有压力的时候，支持他们为自己做决定"]
+      ["hermes", "Put them in touch with someone who might help.", "替他们牵一条线，找一个可能帮得上忙的人。"],
+      ["athena", "Help sort out what happened and find a next step.", "陪他们把来龙去脉理清，找出下一步。"],
+      ["hestia", "Take something off their hands so they can breathe.", "先接过一件眼前的事，让他们喘口气。"],
+      ["artemis", "Give them the room and support to decide for themselves.", "给他们一点余地，支持他们自己作决定。"]
     ]
   },
   {
-    theme: "取舍",
-    title: "计划突然被打乱，你通常会先做什么？",
-    description: "回想一次真实的变化，选最接近你第一反应的做法。",
+    title: ["When a plan falls apart, what do you do first?", "计划突然散了，你最先做什么？"],
     options: [
-      ["hestia", "先和受影响的人对齐，看看哪些承诺仍能兑现"],
-      ["artemis", "停一停，弄清哪些改变是自己愿意接受的"],
-      ["athena", "重新梳理限制，判断什么必须先处理"],
-      ["hermes", "试一条小路，看看变化有没有带来新的机会"]
+      ["hestia", "Check in with the people counting on me.", "先问问受影响的人，看看还有哪些约定能兑现。"],
+      ["artemis", "Take a moment to see what I am willing to change.", "停一停，想清楚自己愿意接受哪些改变。"],
+      ["athena", "Work out what still needs to be done and in what order.", "重新理一遍，分清哪件事最紧要。"],
+      ["hermes", "Try a small detour and see where it goes.", "先试一条小路，看看它会通往哪里。"]
     ]
   },
   {
-    theme: "长期动力",
-    title: "当一件事很久没有回报，什么会让你继续？",
-    description: "选出即使很少被别人看见，你也愿意认真对待的理由。",
+    title: ["What keeps you going when the rewards are slow to come?", "一件事很久没有回响，什么会让你做下去？"],
     options: [
-      ["artemis", "这是我认真做过的选择，至今仍认同它"],
-      ["hestia", "有人能因为这份持续的投入，过得踏实一点"],
-      ["hermes", "我还能从它身上学到没预料到的东西"],
-      ["athena", "我看得到问题在一点点变清楚，事情也在变好"]
+      ["artemis", "I chose this with care, and I still stand by that choice.", "当初是认真选的，如今心里也依然认同。"],
+      ["hestia", "Showing up makes someone else’s life a little steadier.", "只要我还在做，就有人能过得踏实一点。"],
+      ["hermes", "There is still something here I could not have expected to learn.", "这件事仍会教给我一些没料到的东西。"],
+      ["athena", "I can see the problem becoming clearer and the work getting better.", "我看得见事情一点点变清楚，也一点点变好。"]
     ]
   }
 ];
@@ -106,7 +112,6 @@ const questions = [
 const byId = (id) => document.getElementById(id);
 const characterEntries = Object.entries(characters);
 const views = ["home", "quiz", "result"];
-const letters = ["A", "B", "C", "D"];
 const choices = [];
 let step = 0;
 let activeView = "home";
@@ -129,17 +134,18 @@ function startQuiz() {
   renderQuestion();
 }
 
-function renderQuestion() {
+function renderQuestion(navigate = true) {
   const question = questions[step];
   const last = step === questions.length - 1;
   const heading = byId("question-title");
-  heading.textContent = question.title;
-  heading.setAttribute("aria-label", `第 ${step + 1} 题，共 ${questions.length} 题。 ${question.title}`);
-  byId("question-theme").textContent = question.theme;
-  byId("question-description").textContent = question.description;
-  byId("question-count").textContent = `0${step + 1} / 0${questions.length}`;
-  byId("back").textContent = step === 0 ? "返回首页" : "上一题";
-  byId("next").firstChild.textContent = last ? "揭晓角色 " : "下一题 ";
+  const title = locale(...question.title);
+  heading.textContent = title;
+  heading.setAttribute("aria-label", locale(
+    `Question ${step + 1} of ${questions.length}. ${title}`,
+    `第 ${step + 1} 题，共 ${questions.length} 题。 ${title}`
+  ));
+  byId("back").textContent = step === 0 ? locale("Home", "首页") : locale("Back", "上一题");
+  byId("next-label").textContent = last ? locale("Reveal", "揭晓") : locale("Continue", "继续");
   byId("next").disabled = choices[step] === undefined;
 
   byId("progress-segments").replaceChildren(...questions.map((_, index) => {
@@ -149,7 +155,7 @@ function renderQuestion() {
     return segment;
   }));
 
-  byId("options").replaceChildren(...question.options.map(([key, label], index) => {
+  byId("options").replaceChildren(...question.options.map(([key, english, chinese]) => {
     const option = document.createElement("label");
     option.className = "option";
 
@@ -159,23 +165,18 @@ function renderQuestion() {
     radio.value = key;
     radio.checked = choices[step] === key;
 
-    const letter = document.createElement("span");
-    letter.className = "option-letter";
-    letter.setAttribute("aria-hidden", "true");
-    letter.textContent = letters[index];
-
     const copy = document.createElement("span");
-    copy.textContent = label;
+    copy.textContent = locale(english, chinese);
 
     const marker = document.createElement("span");
     marker.className = "option-marker";
     marker.setAttribute("aria-hidden", "true");
 
-    option.append(radio, letter, copy, marker);
+    option.append(radio, copy, marker);
     return option;
   }));
 
-  showView("quiz", heading);
+  if (navigate) showView("quiz", heading);
 }
 
 function matchCharacter(answers) {
@@ -188,24 +189,18 @@ function matchCharacter(answers) {
   return priority.map((index) => answers[index]).find((key) => totals[key] === bestScore);
 }
 
-function showResult() {
+function showResult(navigate = true) {
   const key = matchCharacter(choices);
   const character = characters[key];
   const image = byId("result-image");
   const heading = byId("result-title");
-  image.alt = character.alt;
+  image.alt = locale(...character.alt);
   image.src = portrait(key);
-  heading.textContent = character.name;
-  byId("result-caption").textContent = character.english;
-  byId("result-caption-zh").textContent = character.role;
-  byId("result-role").textContent = character.trait;
-  byId("result-myth").textContent = character.myth;
-  byId("result-reason").textContent = character.reason;
-  const signalIndex = choices.lastIndexOf(key);
-  const signal = questions[signalIndex];
-  const answer = signal.options.find(([optionKey]) => optionKey === key)[1];
-  byId("result-answer").textContent = `你在「${signal.theme}」一题中选了「${answer}」。`;
-  showView("result", heading);
+  heading.textContent = locale(...character.name);
+  byId("result-caption").textContent = locale(...character.role);
+  byId("result-myth").textContent = locale(...character.myth);
+  byId("result-reason").textContent = locale(...character.reason);
+  if (navigate) showView("result", heading);
 }
 
 const gallery = byId("gallery");
@@ -222,39 +217,17 @@ function renderGallery(key) {
 
   const character = characters[key];
   const image = byId("detail-image");
-  image.alt = character.alt;
+  image.alt = locale(...character.alt);
   image.src = portrait(key);
-  byId("detail-english").textContent = character.english;
-  byId("detail-title").textContent = character.name;
-  byId("detail-role").textContent = character.role;
-  byId("detail-myth").textContent = character.myth;
-  const link = document.createElement("a");
-  link.href = character.sourceUrl;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = character.source;
-  byId("detail-source").replaceChildren("神话出处　", link);
+  byId("detail-title").textContent = locale(...character.name);
+  byId("detail-myth").textContent = locale(...character.myth);
+  const source = byId("detail-source");
+  source.href = character.sourceUrl;
+  source.textContent = locale(...character.source);
   byId("detail-title").focus();
 }
 
-function openGallery(event, key) {
-  galleryOpener = event.currentTarget;
-  gallery.showModal();
-  renderGallery(key);
-}
-
-for (const [key, character] of characterEntries) {
-  const link = document.createElement("button");
-  link.type = "button";
-  const name = document.createElement("span");
-  name.textContent = character.name;
-  const english = document.createElement("span");
-  english.lang = "en";
-  english.textContent = character.english;
-  link.append(name, english);
-  link.addEventListener("click", (event) => openGallery(event, key));
-  byId("collection-links").append(link);
-
+const galleryNames = characterEntries.map(([key, character]) => {
   const card = document.createElement("button");
   card.className = "gallery-card";
   card.type = "button";
@@ -264,13 +237,26 @@ for (const [key, character] of characterEntries) {
   artwork.loading = "lazy";
   artwork.width = 800;
   artwork.height = 1000;
-  card.append(artwork, name.cloneNode(true), english.cloneNode(true));
+  const name = document.createElement("span");
+  name.textContent = locale(...character.name);
+  card.append(artwork, name);
   card.addEventListener("click", () => renderGallery(key));
   galleryGrid.append(card);
-}
+  return [name, character.name];
+});
+
+document.addEventListener("localechange", () => {
+  for (const [element, name] of galleryNames) element.textContent = locale(...name);
+  if (activeView === "quiz") renderQuestion(false);
+  if (activeView === "result") showResult(false);
+});
 
 document.querySelectorAll("[data-gallery]").forEach((button) => {
-  button.addEventListener("click", openGallery);
+  button.addEventListener("click", (event) => {
+    galleryOpener = event.currentTarget;
+    gallery.showModal();
+    renderGallery();
+  });
 });
 document.querySelector(".wordmark").addEventListener("click", (event) => {
   event.preventDefault();

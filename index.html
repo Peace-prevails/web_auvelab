@@ -1,26 +1,28 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171310">
-  <meta name="description" content="回答五个关于理想、愿景与使命的问题，遇见与你共鸣的希腊神话角色。">
-  <title>神话之镜 · Auve Lab</title>
+  <meta name="description" content="The old stories have a way of finding us." data-zh-content="偶尔，我们也在旧故事里认出自己。">
+  <title data-zh="神话之镜 · Auve Lab">The Mythic Mirror · Auve Lab</title>
   <link rel="stylesheet" href="style.css">
+  <script src="locale.js" defer></script>
   <script src="oracle.js" defer></script>
 </head>
 <body>
   <div class="exhibition">
     <header class="masthead">
-      <a class="wordmark" href="#home" aria-label="Auve Lab · 神话之镜首页">
+      <a class="wordmark" href="#home" aria-label="Auve Lab · The Mythic Mirror home" data-zh-label="Auve Lab · 神话之镜首页">
         <span class="seal" aria-hidden="true">✦</span>
         <span>AUVE<span class="wordmark-space"> </span>LAB</span>
       </a>
-      <nav class="masthead-links" aria-label="网站导航">
-        <a class="studio-link" href="studio.html">工作室</a>
+      <nav class="masthead-links" aria-label="Site navigation" data-zh-label="网站导航">
+        <a class="studio-link" href="studio.html" data-language-page="studio.html" data-zh="工作室">Studio</a>
         <button class="gallery-button" type="button" data-gallery>
-          <span class="gallery-icon" aria-hidden="true"></span> 角色图鉴
+          <span class="gallery-icon" aria-hidden="true"></span><span data-zh="图鉴">Gallery</span>
         </button>
+        <a class="language-link" href="?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文" data-language-switch>中文</a>
       </nav>
     </header>
 
@@ -28,44 +30,35 @@
       <section class="home view" id="home" aria-labelledby="home-title">
         <div class="hero">
           <div class="hero-content">
-            <p class="eyebrow"><span aria-hidden="true"></span> THE MYTHIC MIRROR</p>
-            <h1 id="home-title" tabindex="-1">神话之中，<br><em>你是谁？</em></h1>
-            <p class="hero-description">当理想遇到现实，你会坚持什么？<br>五次选择，遇见与你共鸣的希腊神话角色。</p>
+            <h1 id="home-title" tabindex="-1">
+              <span data-zh="诸神走远了，">What the gods</span>
+              <em data-zh="故事还在。">left in us.</em>
+            </h1>
+            <p class="hero-description" data-zh="偶尔，我们也在旧故事里认出自己。">The old stories have a way of finding us.</p>
             <div class="hero-actions">
-              <button class="primary-button" id="start" type="button">开启探索 <span aria-hidden="true">✦</span></button>
-              <span class="duration">5 道题 · 约 2 分钟</span>
+              <button class="primary-button" id="start" type="button"><span data-zh="入场">Enter</span><span class="button-mark" aria-hidden="true">✦</span></button>
             </div>
           </div>
 
           <figure class="hero-figure">
             <div class="painting-frame">
-              <img class="hero-image" src="assets/olympus.webp" alt="油画中，一位披着浅色斗篷的旅人凝望山巅神庙与金色晨曦" fetchpriority="high" width="1400" height="934">
+              <img class="hero-image" src="assets/olympus.webp" alt="A lone traveler looks toward a mountaintop temple in the golden light of dawn." data-zh-alt="金色晨光里，一位旅人望向山巅的神庙。" fetchpriority="high" width="1400" height="934">
             </div>
-            <figcaption><cite>The Road to Olympus</cite><span>通往奥林匹斯</span></figcaption>
+            <figcaption><cite data-zh="通往奥林匹斯">The Road to Olympus</cite></figcaption>
           </figure>
         </div>
-
-        <nav class="collection" aria-label="本展角色">
-          <p>本展角色</p>
-          <div id="collection-links" class="collection-links"></div>
-        </nav>
       </section>
 
       <section class="quiz view" id="quiz" aria-labelledby="question-title" hidden>
-        <div class="quiz-progress">
-          <p class="eyebrow" id="question-theme"></p>
-          <span id="question-count" aria-hidden="true"></span>
-          <div class="progress-segments" id="progress-segments" aria-hidden="true"></div>
-        </div>
+        <div class="progress-segments" id="progress-segments" aria-hidden="true"></div>
         <h1 id="question-title" tabindex="-1"></h1>
-        <p class="question-description" id="question-description"></p>
         <form id="quiz-form">
-          <fieldset aria-labelledby="question-title" aria-describedby="question-description">
+          <fieldset aria-labelledby="question-title">
             <div class="options" id="options"></div>
           </fieldset>
           <div class="quiz-actions">
-            <button type="button" class="text-button" id="back">返回首页</button>
-            <button type="submit" class="primary-button" id="next" disabled>下一题 <span aria-hidden="true">✦</span></button>
+            <button type="button" class="text-button" id="back">Back</button>
+            <button type="submit" class="primary-button" id="next" disabled><span id="next-label">Continue</span><span class="button-mark" aria-hidden="true">✦</span></button>
           </div>
         </form>
       </section>
@@ -73,52 +66,37 @@
       <section class="result view" id="result" aria-labelledby="result-title" hidden>
         <figure class="result-figure">
           <div class="painting-frame"><img id="result-image" alt="" width="800" height="1000"></div>
-          <figcaption><cite id="result-caption"></cite><span id="result-caption-zh"></span></figcaption>
+          <figcaption><cite id="result-caption"></cite></figcaption>
         </figure>
         <div class="result-content">
-          <div class="result-intro">
-            <p class="eyebrow"><span aria-hidden="true"></span> 你的神话角色</p>
-            <h1 id="result-title" tabindex="-1"></h1>
-            <p class="result-role" id="result-role"></p>
-          </div>
+          <h1 id="result-title" tabindex="-1"></h1>
           <p class="myth-copy" id="result-myth"></p>
-          <div class="match-note">
-            <h2>为什么是这位角色</h2>
-            <p id="result-reason"></p>
-            <p id="result-answer"></p>
-          </div>
+          <p class="match-note" id="result-reason"></p>
           <div class="result-actions">
-            <button class="primary-button" id="restart" type="button">重新探索 <span aria-hidden="true">✦</span></button>
-            <button class="text-button" type="button" data-gallery>浏览图鉴</button>
+            <button class="primary-button" id="restart" type="button"><span data-zh="重来">Begin again</span><span class="button-mark" aria-hidden="true">✦</span></button>
+            <button class="text-button" type="button" data-gallery data-zh="图鉴">The gallery</button>
           </div>
         </div>
       </section>
 
-      <noscript><p class="noscript-message">请启用 JavaScript，以使用探索和角色图鉴。</p></noscript>
+      <noscript><p class="noscript-message">Turn on JavaScript to enter. 请启用 JavaScript 后入场。</p></noscript>
     </main>
-
-    <footer class="site-footer">
-      <span>AUVE LAB</span>
-      <span>神话之镜 · 希腊神话互动展</span>
-    </footer>
   </div>
 
   <dialog class="gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-shell">
       <header class="gallery-header">
-        <h2 id="gallery-title" tabindex="-1" autofocus>角色图鉴</h2>
-        <button class="close-button" id="gallery-close" type="button" aria-label="关闭角色图鉴">×</button>
+        <h2 id="gallery-title" tabindex="-1" autofocus data-zh="图鉴">The Gallery</h2>
+        <button class="close-button" id="gallery-close" type="button" aria-label="Close gallery" data-zh-label="关闭图鉴">×</button>
       </header>
       <div class="gallery-grid" id="gallery-grid"></div>
       <div class="gallery-detail" id="gallery-detail" hidden>
         <img id="detail-image" width="800" height="1000" alt="">
         <div>
-          <p class="eyebrow" id="detail-english"></p>
           <h3 id="detail-title" tabindex="-1"></h3>
-          <p class="result-role" id="detail-role"></p>
           <p class="myth-copy" id="detail-myth"></p>
-          <p class="detail-source" id="detail-source"></p>
-          <button class="text-button" type="button" id="all-characters">返回角色图鉴</button>
+          <p class="detail-source"><a id="detail-source" target="_blank" rel="noopener"></a></p>
+          <button class="text-button" type="button" id="all-characters" data-zh="返回图鉴">Back to gallery</button>
         </div>
       </div>
     </div>

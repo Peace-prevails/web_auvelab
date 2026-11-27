@@ -3,10 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Auve Lab is an independent product studio building thoughtful digital products for everyday life.">
+    <meta name="description" content="Auve Lab is an independent product studio building thoughtful digital products for everyday life." data-zh-content="Auve Lab 是一家关注日常生活的独立产品工作室。">
     <meta name="theme-color" content="#f8f7f3">
-    <title>Auve Lab — Making Everyday Life Better</title>
+    <title data-zh="Auve Lab · 独立产品工作室">Auve Lab — Making Everyday Life Better</title>
+    <script src="locale.js" defer></script>
     <style>
+        @font-face {
+            font-family: "WenKai Mirror";
+            src: url("assets/wenkai-mirror.woff2") format("woff2");
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        [lang="zh-CN"] h1, [lang="zh-CN"] .product h3 {
+            font-family: "WenKai Mirror", "Kaiti SC", KaiTi, serif;
+            font-weight: 400;
+        }
         * {
             box-sizing: border-box;
             margin: 0;
@@ -178,18 +190,19 @@
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html">auve<span>lab.</span></a>
-        <nav aria-label="Main navigation">
-            <a href="#products">Products</a>
-            <a href="#about">About</a>
+        <a class="logo" href="index.html" data-language-page="index.html">auve<span>lab.</span></a>
+        <nav aria-label="Main navigation" data-zh-label="网站导航">
+            <a href="#products" data-zh="作品">Products</a>
+            <a href="#about" data-zh="关于">About</a>
+            <a href="?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文" data-language-switch>中文</a>
         </nav>
     </header>
 
     <main>
         <section class="hero" id="about">
-            <p class="eyebrow">Independent Product Studio</p>
-            <h1>Making everyday<br>life a little better.</h1>
-            <p class="description">
+            <p class="eyebrow" data-zh="独立产品工作室">Independent Product Studio</p>
+            <h1><span data-zh="让日常生活">Making everyday</span><br><span data-zh="好一点。">life a little better.</span></h1>
+            <p class="description" data-zh="我们琢磨新的想法，也做些让日常生活更简单、更从容的数字产品。">
                 We explore ideas and build thoughtful digital
                 products that make everyday life simpler,
                 smarter, and more meaningful.
@@ -197,18 +210,18 @@
         </section>
 
         <section class="products" id="products">
-            <h2>Our products</h2>
-            <a class="product" href="index.html">
+            <h2 data-zh="作品">Our products</h2>
+            <a class="product" href="index.html" data-language-page="index.html">
                 <div class="symbol" aria-hidden="true">✦</div>
-                <h3>The Mythic Mirror</h3>
-                <p>Five choices to discover a character from Greek mythology.</p>
+                <h3 data-zh="神话之镜">The Mythic Mirror</h3>
+                <p data-zh="偶尔，我们也在旧故事里认出自己。">The old stories have a way of finding us.</p>
             </a>
         </section>
     </main>
 
     <footer>
         <span>© 2026 Auve Lab</span>
-        <span>Built with curiosity.</span>
+        <span data-zh="从好奇出发。">Built with curiosity.</span>
     </footer>
 </body>
 </html>
