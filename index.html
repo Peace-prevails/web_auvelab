@@ -1,207 +1,127 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Auve Lab is an independent product studio building thoughtful digital products for everyday life.">
-    <meta name="theme-color" content="#f8f7f3">
-    <title>Auve Lab — Making Everyday Life Better</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 
-                         "Segoe UI", sans-serif;
-            background: #f8f7f3;
-            color: #252b25;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        header, main, footer {
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding-left: 32px;
-            padding-right: 32px;
-        }
-
-        header {
-            padding-top: 32px;
-            padding-bottom: 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: 750;
-            letter-spacing: -1.5px;
-            color: #252b25;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #718675;
-        }
-
-        nav {
-            display: flex;
-            gap: 24px;
-        }
-
-        nav a {
-            color: #687168;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #252b25;
-        }
-
-        main {
-            flex: 1;
-        }
-
-        .hero {
-            padding: 100px 0 90px;
-        }
-
-        .eyebrow {
-            font-size: 12px;
-            letter-spacing: 3px;
-            color: #718675;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-        }
-
-        h1 {
-            font-size: clamp(46px, 7vw, 86px);
-            line-height: 1.06;
-            letter-spacing: -0.055em;
-            font-weight: 650;
-            margin-bottom: 28px;
-        }
-
-        .description {
-            font-size: 19px;
-            line-height: 1.7;
-            color: #687168;
-            max-width: 560px;
-        }
-
-        .products {
-            padding-bottom: 70px;
-        }
-
-        h2 {
-            font-size: 22px;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        .placeholder {
-            border: 1px solid #d9ded6;
-            border-radius: 20px;
-            padding: 55px 24px;
-            text-align: center;
-        }
-
-        .symbol {
-            font-size: 36px;
-            color: #718675;
-            margin-bottom: 20px;
-        }
-
-        .placeholder h3 {
-            font-size: 21px;
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
-
-        .placeholder p {
-            color: #818981;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        footer {
-            border-top: 1px solid #d9ded6;
-            padding-top: 28px;
-            padding-bottom: 28px;
-            display: flex;
-            justify-content: space-between;
-            color: #818981;
-            font-size: 13px;
-            gap: 16px;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        @media (max-width: 600px) {
-            header, main, footer {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-
-            .hero {
-                padding: 70px 0 60px;
-            }
-
-            .description {
-                font-size: 17px;
-            }
-
-            footer {
-                flex-wrap: wrap;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171310">
+  <meta name="description" content="回答五个关于理想、愿景与使命的问题，遇见与你共鸣的希腊神话角色。">
+  <title>神话之镜 · Auve Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="oracle.js" defer></script>
 </head>
 <body>
-    <header>
-        <a class="logo" href="/">auve<span>lab.</span></a>
-        <nav aria-label="Main navigation">
-            <a href="#products">Products</a>
-            <a href="#about">About</a>
-        </nav>
+  <div class="exhibition">
+    <header class="masthead">
+      <a class="wordmark" href="#home" aria-label="Auve Lab · 神话之镜首页">
+        <span class="seal" aria-hidden="true">✦</span>
+        <span>AUVE<span class="wordmark-space"> </span>LAB</span>
+      </a>
+      <nav class="masthead-links" aria-label="网站导航">
+        <a class="studio-link" href="studio.html">工作室</a>
+        <button class="gallery-button" type="button" data-gallery>
+          <span class="gallery-icon" aria-hidden="true"></span> 角色图鉴
+        </button>
+      </nav>
     </header>
 
-    <main>
-        <section class="hero" id="about">
-            <p class="eyebrow">Independent Product Studio</p>
-            <h1>Making everyday<br>life a little better.</h1>
-            <p class="description">
-                We explore ideas and build thoughtful digital
-                products that make everyday life simpler,
-                smarter, and more meaningful.
-            </p>
-        </section>
-
-        <section class="products" id="products">
-            <h2>Our products</h2>
-            <div class="placeholder">
-                <div class="symbol" aria-hidden="true">✳</div>
-                <h3>Something new is coming.</h3>
-                <p>Good things begin with curiosity.</p>
+    <main id="main">
+      <section class="home view" id="home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-content">
+            <p class="eyebrow"><span aria-hidden="true"></span> THE MYTHIC MIRROR</p>
+            <h1 id="home-title" tabindex="-1">神话之中，<br><em>你是谁？</em></h1>
+            <p class="hero-description">当理想遇到现实，你会坚持什么？<br>五次选择，遇见与你共鸣的希腊神话角色。</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="start" type="button">开启探索 <span aria-hidden="true">✦</span></button>
+              <span class="duration">5 道题 · 约 2 分钟</span>
             </div>
-        </section>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="painting-frame">
+              <img class="hero-image" src="assets/olympus.webp" alt="油画中，一位披着浅色斗篷的旅人凝望山巅神庙与金色晨曦" fetchpriority="high" width="1400" height="934">
+            </div>
+            <figcaption><cite>The Road to Olympus</cite><span>通往奥林匹斯</span></figcaption>
+          </figure>
+        </div>
+
+        <nav class="collection" aria-label="本展角色">
+          <p>本展角色</p>
+          <div id="collection-links" class="collection-links"></div>
+        </nav>
+      </section>
+
+      <section class="quiz view" id="quiz" aria-labelledby="question-title" hidden>
+        <div class="quiz-progress">
+          <p class="eyebrow" id="question-theme"></p>
+          <span id="question-count" aria-hidden="true"></span>
+          <div class="progress-segments" id="progress-segments" aria-hidden="true"></div>
+        </div>
+        <h1 id="question-title" tabindex="-1"></h1>
+        <p class="question-description" id="question-description"></p>
+        <form id="quiz-form">
+          <fieldset aria-labelledby="question-title" aria-describedby="question-description">
+            <div class="options" id="options"></div>
+          </fieldset>
+          <div class="quiz-actions">
+            <button type="button" class="text-button" id="back">返回首页</button>
+            <button type="submit" class="primary-button" id="next" disabled>下一题 <span aria-hidden="true">✦</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="result view" id="result" aria-labelledby="result-title" hidden>
+        <figure class="result-figure">
+          <div class="painting-frame"><img id="result-image" alt="" width="800" height="1000"></div>
+          <figcaption><cite id="result-caption"></cite><span id="result-caption-zh"></span></figcaption>
+        </figure>
+        <div class="result-content">
+          <div class="result-intro">
+            <p class="eyebrow"><span aria-hidden="true"></span> 你的神话角色</p>
+            <h1 id="result-title" tabindex="-1"></h1>
+            <p class="result-role" id="result-role"></p>
+          </div>
+          <p class="myth-copy" id="result-myth"></p>
+          <div class="match-note">
+            <h2>为什么是这位角色</h2>
+            <p id="result-reason"></p>
+            <p id="result-answer"></p>
+          </div>
+          <div class="result-actions">
+            <button class="primary-button" id="restart" type="button">重新探索 <span aria-hidden="true">✦</span></button>
+            <button class="text-button" type="button" data-gallery>浏览图鉴</button>
+          </div>
+        </div>
+      </section>
+
+      <noscript><p class="noscript-message">请启用 JavaScript，以使用探索和角色图鉴。</p></noscript>
     </main>
 
-    <footer>
-        <span>© 2026 Auve Lab</span>
-        <span>Built with curiosity.</span>
+    <footer class="site-footer">
+      <span>AUVE LAB</span>
+      <span>神话之镜 · 希腊神话互动展</span>
     </footer>
+  </div>
+
+  <dialog class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-shell">
+      <header class="gallery-header">
+        <h2 id="gallery-title" tabindex="-1" autofocus>角色图鉴</h2>
+        <button class="close-button" id="gallery-close" type="button" aria-label="关闭角色图鉴">×</button>
+      </header>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-detail" id="gallery-detail" hidden>
+        <img id="detail-image" width="800" height="1000" alt="">
+        <div>
+          <p class="eyebrow" id="detail-english"></p>
+          <h3 id="detail-title" tabindex="-1"></h3>
+          <p class="result-role" id="detail-role"></p>
+          <p class="myth-copy" id="detail-myth"></p>
+          <p class="detail-source" id="detail-source"></p>
+          <button class="text-button" type="button" id="all-characters">返回角色图鉴</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
