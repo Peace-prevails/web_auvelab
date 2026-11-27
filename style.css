@@ -158,6 +158,7 @@ main { flex: 1; }
 }
 
 .hero h1 > * { display: block; }
+.hero h1 > :empty { display: none; }
 .hero h1 em { color: var(--gold-light); font-style: italic; }
 
 .hero-description {
