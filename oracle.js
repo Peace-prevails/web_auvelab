@@ -72,7 +72,7 @@ const questions = [
     ]
   },
   {
-    title: ["Three years from now, what do you hope has taken root?", "三年之后，你希望什么已经在生活里扎下根？"],
+    title: ["Three years from now, what do you hope has taken root?", "三年后，你希望生活有什么不同？"],
     options: [
       ["artemis", "More say over what I do with my time.", "自己的时间，更多由自己作主。"],
       ["hermes", "A life that has made room for something once unfamiliar.", "走进一个原先陌生的领域，在那里找到自己的位置。"],
@@ -90,7 +90,7 @@ const questions = [
     ]
   },
   {
-    title: ["When a plan falls apart, what do you do first?", "计划突然散了，你最先做什么？"],
+    title: ["When a plan falls apart, what do you do first?", "事情没按计划走，你会先做什么？"],
     options: [
       ["hestia", "Check in with the people counting on me.", "先问问受影响的人，看看还有哪些约定能兑现。"],
       ["artemis", "Take a moment to see what I am willing to change.", "停一停，想清楚自己愿意接受哪些改变。"],
