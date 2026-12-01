@@ -10,12 +10,14 @@ const stage = $("stage");
 const instrument = stage.querySelector(".instrument");
 const iceCubes = [...stage.querySelectorAll(".ice i")];
 const advance = $("advance");
+const liquidMotion = createLiquidMotion($("liquid"));
 const limits = { liquid: 180, sugar: 8, ice: 4 };
 let run = newRun();
 let history = [];
 let previous = null;
 let animationTimer;
 let gestureStart;
+let stopActivePour;
 
 function newRun() {
   return {
@@ -34,6 +36,7 @@ function amountText(item, value) {
 }
 
 function act(change, animation) {
+  stopActivePour?.();
   history.push({ ...run });
   change();
   if (animation) animate(animation);
@@ -56,39 +59,104 @@ function stopAnimation() {
   stage.classList.remove("stirring", "shaking", "adding-ice", "adding-liquid");
 }
 
-const rows = ingredients.map((item) => {
-  const row = document.createElement("div");
-  row.className = "ingredient";
-  row.innerHTML = '<span class="ingredient-name"><i class="swatch" aria-hidden="true"></i><span></span></span><span class="amount"></span><button class="plus" type="button"></button>';
-  row.querySelector(".swatch").style.setProperty("--swatch", item.swatch);
-  const button = row.querySelector("button");
-  button.addEventListener("click", () => {
-    act(() => {
-      const oldVolume = volume(run);
-      run[item.id] += item.increment;
-      if (item.id === "sugar") run.undissolved += item.increment;
-      else run.cold *= oldVolume / volume(run);
-    }, item.id === "sugar" ? "" : "adding-liquid");
-    announce(locale(...item.name) + " · " + amountText(item, run[item.id]));
+function addIngredient(item, amount) {
+  const before = volume(run);
+  run[item.id] += amount;
+  if (item.id === "sugar") run.undissolved += amount;
+  else run.cold *= before / volume(run);
+}
+
+function announceAmount(item) {
+  announce(locale(...item.name) + " · " + amountText(item, run[item.id]));
+}
+
+function enableContinuousPour(button, item) {
+  let delay;
+  let stream;
+  let held = false;
+  let pointer;
+  function stop() {
+    clearTimeout(delay);
+    clearInterval(stream);
+    if (stopActivePour === stop) stopActivePour = undefined;
+    if (held) {
+      stage.classList.remove("continuous-pour");
+      announceAmount(item);
+    }
+    pointer = undefined;
+  }
+  function tick() {
+    const amount = Math.min(item.id === "rum" ? 4 : 2, Math.floor(limits.liquid - volume(run)));
+    if (amount < 1) {
+      stop();
+      return;
+    }
+    addIngredient(item, amount);
+    liquidMotion.disturb(.006);
+    render();
+  }
+  button.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 || button.disabled) return;
+    held = false;
+    pointer = event.pointerId;
+    delay = setTimeout(() => {
+      held = true;
+      stopAnimation();
+      history.push({ ...run });
+      stage.classList.add("continuous-pour");
+      stream = setInterval(tick, 110);
+      tick();
+    }, 285);
+    stopActivePour = stop;
   });
-  $("ingredients").append(row);
-  return { item, name: row.querySelector(".ingredient-name span"), amount: row.querySelector(".amount"), button };
+  for (const eventName of ["pointerup", "pointercancel", "pointerleave"]) {
+    button.addEventListener(eventName, (event) => {
+      if (pointer === event.pointerId) stop();
+    });
+  }
+  button.addEventListener("contextmenu", (event) => event.preventDefault());
+  return () => held;
+}
+
+const rows = ingredients.map((item) => {
+  const button = document.createElement("button");
+  button.className = "ingredient plus";
+  button.type = "button";
+  button.innerHTML = '<span class="ingredient-name"><i class="swatch" aria-hidden="true"></i><span></span></span><span class="amount"></span><span class="pour-mark" aria-hidden="true">+</span>';
+  button.querySelector(".swatch").style.setProperty("--swatch", item.swatch);
+  const wasHeld = item.id === "sugar" ? () => false : enableContinuousPour(button, item);
+  button.addEventListener("click", (event) => {
+    if (event.detail && wasHeld()) return;
+    const amount = item.id === "sugar" ? 1 : Math.min(item.increment, Math.floor(limits.liquid - volume(run)));
+    if (!amount) return;
+    act(() => addIngredient(item, amount), item.id === "sugar" ? "" : "adding-liquid");
+    liquidMotion.disturb(item.id === "sugar" ? .005 : .032);
+    announceAmount(item);
+  });
+  $("ingredients").append(button);
+  return { item, name: button.querySelector(".ingredient-name span"), amount: button.querySelector(".amount"), button };
 });
 
+function optics(drink) {
+  const liquid = Math.max(1, volume(drink));
+  const citrus = drink.lime / liquid;
+  const syrup = drink.syrup / liquid;
+  const foam = Math.min(1, drink.shakes / 8) * Math.min(1, citrus * 4);
+  return { hue: 48 + Math.min(1, citrus * 3) * 17 - syrup * 14,
+    haze: Math.min(.92, citrus * 2.2 + syrup * .24 + foam * .24), foam };
+}
+
 function brewColor(drink) {
-  const concentration = drink.lime / Math.max(1, volume(drink));
-  const haze = Math.min(1, concentration * 3.6 + Math.min(10, drink.shakes) * concentration * .16);
-  const hue = 51 + concentration * 37;
-  return `hsl(${hue} ${28 + haze * 33}% ${80 - haze * 12 + drink.cold * .07}%)`;
+  const { hue, haze } = optics(drink);
+  return `hsl(${hue} ${24 + haze * 27}% ${86 - haze * 17}%)`;
 }
 
 function renderStage() {
   const liquid = volume(run);
   const approximate = run.melt >= .5;
-  stage.style.setProperty("--fill", Math.min(run.served ? 84 : 82, liquid * (run.served ? .73 : .49)) + "%");
+  const fill = run.served ? Math.min(.82, (liquid / 155) ** .66 * .86) : Math.min(.8, (liquid / 250) ** .85);
+  liquidMotion.update({ fill, cup: run.served, ...optics(run) });
   stage.style.setProperty("--brew", brewColor(run));
-  stage.style.setProperty("--cloudiness", Math.min(.79, .19 + (run.lime + run.syrup) / Math.max(1, liquid) * 1.2 + run.cold / 650));
-  stage.classList.toggle("empty", !liquid);
   stage.classList.toggle("sugared", run.undissolved > .1 && !run.served);
   stage.classList.toggle("can-shake", !run.served && liquid > 0);
   stage.classList.toggle("glass", run.served);
@@ -160,12 +228,13 @@ function render() {
   const liquid = volume(run);
   for (const { item, name, amount, button } of rows) {
     const label = locale(...item.name);
-    const portion = amountText(item, item.increment);
+    const nextDose = item.id === "sugar" ? 1 : Math.max(0, Math.min(item.increment, Math.floor(limits.liquid - liquid)));
+    const portion = amountText(item, nextDose);
+    const measured = amountText(item, run[item.id]);
     name.textContent = label;
-    amount.textContent = item.id === "sugar" ? String(run.sugar) : run[item.id] + " mL";
-    button.textContent = "+" + (item.id === "sugar" ? locale("1 bsp", "1 吧勺") : portion);
-    button.setAttribute("aria-label", locale("Add " + portion + " " + label, "加入" + portion + label));
-    button.disabled = item.id === "sugar" ? run.sugar >= limits.sugar : liquid + item.increment > limits.liquid;
+    amount.textContent = measured;
+    button.setAttribute("aria-label", locale("Add " + portion + " " + label + " · " + measured + " so far", label + "，加入 " + portion + "，已加 " + measured));
+    button.disabled = item.id === "sugar" ? run.sugar >= limits.sugar : nextDose === 0;
   }
   $("step-title").textContent = run.served ? locale("Your glass", "这一杯") : locale("Free pour", "自由调酒");
   $("actions").hidden = run.served;
@@ -182,7 +251,7 @@ function render() {
   advance.disabled = !liquid;
   $("remix").hidden = !run.served;
 
-  let tip = locale("Mix in any order. Serve whenever you like.", "原料和手法可以随时搭配，想出杯就出杯。");
+  let tip = locale("Tap to add a measure, or hold to pour.", "点按加一份，按住连续倒。");
   if (run.undissolved > .1 && liquid) tip = locale("Sugar grains are still visible. Stir or shake to dissolve them.", "杯底还有糖粒，可以搅拌或摇和让它溶解。");
   else if (run.ice > 0 && liquid) tip = locale("Drag the glass sideways to shake. Ice chills and dilutes.", "左右拖动调酒杯也能摇和。冰会降温，也会稀释酒液。");
   $("tip").textContent = tip;
@@ -190,7 +259,7 @@ function render() {
   renderStage();
 }
 
-function agitate(method) {
+function agitate(method, direction = 1) {
   if (run.served || !volume(run)) return;
   const shake = method === "shake";
   act(() => {
@@ -202,6 +271,7 @@ function agitate(method) {
     run.cold = Math.min(100, run.cold + melt * 4.1);
     run.undissolved = Math.max(0, run.undissolved - (run.cold > 30 ? .6 : shake ? 1.4 : 1));
   }, shake ? "shaking" : "stirring");
+  liquidMotion.disturb((shake ? .081 : .035) * direction);
   announce(locale(shake ? "Shaken" : "Stirred", shake ? "摇和一次" : "搅拌一次"));
 }
 
@@ -212,8 +282,9 @@ instrument.addEventListener("pointerdown", (event) => {
 });
 instrument.addEventListener("pointermove", (event) => {
   if (!event.isPrimary || gestureStart === undefined || Math.abs(event.clientX - gestureStart) < 38) return;
+  const direction = Math.sign(event.clientX - gestureStart);
   gestureStart = event.clientX;
-  agitate("shake");
+  agitate("shake", direction);
 });
 for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
   instrument.addEventListener(eventName, () => { gestureStart = undefined; });
@@ -227,6 +298,7 @@ $("stir").addEventListener("click", () => agitate("stir"));
 $("shake").addEventListener("click", () => agitate("shake"));
 $("chill").addEventListener("click", () => act(() => { run.chilled = !run.chilled; }));
 $("undo").addEventListener("click", () => {
+  stopActivePour?.();
   if (!history.length) return;
   run = history.pop();
   stopAnimation();
@@ -235,6 +307,7 @@ $("undo").addEventListener("click", () => {
 });
 
 function reset(reuse = false) {
+  stopActivePour?.();
   const last = run;
   if (run.served) previous = run;
   run = newRun();
@@ -254,6 +327,7 @@ advance.addEventListener("click", () => {
   if (run.served) reset();
   else {
     act(() => { run.served = true; });
+    liquidMotion.disturb(.044);
     $("step-title").focus({ preventScroll: true });
   }
 });

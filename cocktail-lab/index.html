@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="lab.css">
   <link rel="preload" href="coupe.webp" as="image" type="image/webp">
   <script src="../locale.js" defer></script>
+  <script src="liquid.js" defer></script>
   <script src="lab.js" defer></script>
   <title data-zh="鸡尾酒实验室 · Auve Lab">Cocktail Lab · Auve Lab</title>
 </head>
@@ -22,13 +23,12 @@
     <div class="bench">
       <section class="stage" id="stage" aria-label="Interactive mixing vessel" data-zh-label="调酒容器">
         <div class="intro">
-          <p class="drink-type" data-zh="朗姆 · 酸酒">Rum sour</p>
           <h1>Daiquiri</h1>
         </div>
         <div class="instrument" aria-hidden="true">
           <div class="vessel" id="vessel">
             <div class="bowl">
-              <div class="liquid"></div>
+              <canvas id="liquid" width="520" height="460"></canvas>
               <div class="sugar"></div>
               <div class="ice"><i></i><i></i><i></i><i></i></div>
             </div>
