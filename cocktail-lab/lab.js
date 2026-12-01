@@ -82,6 +82,7 @@ function renderStage() {
   const fill = glass && !poured ? 0 : Math.min(glass ? 90 : 83, displayedVolume * (glass ? .79 : .52));
   stage.style.setProperty("--fill", fill + "%");
   stage.style.setProperty("--brew", brewColor(run));
+  stage.classList.toggle("empty", !volume);
   stage.classList.toggle("sugared", run.sugar > 0 && !run.dissolved);
   stage.classList.toggle("iced", run.ice && !glass);
   stage.classList.toggle("closed", run.shakes > 0 && !glass);
