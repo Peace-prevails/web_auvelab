@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f5efdf">
   <meta name="description" content="Mix a virtual Daiquiri and explore how technique and proportions change a cocktail." data-zh-content="亲手调一杯虚拟 Daiquiri，观察配比和手法怎样改变一杯酒。">
   <link rel="stylesheet" href="lab.css">
+  <link rel="preload" href="coupe.webp" as="image" type="image/webp">
   <script src="../locale.js" defer></script>
   <script src="lab.js" defer></script>
   <title data-zh="鸡尾酒实验室 · Auve Lab">Cocktail Lab · Auve Lab</title>
@@ -26,16 +27,12 @@
         </div>
         <div class="instrument" aria-hidden="true">
           <div class="vessel" id="vessel">
-            <div class="cap"></div>
-            <div class="rim"></div>
             <div class="bowl">
               <div class="liquid"></div>
               <div class="sugar"></div>
-              <div class="ice"><i></i><i></i><i></i></div>
-              <div class="shine"></div>
+              <div class="ice"><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="stem"></div>
-            <div class="foot"></div>
+            <div class="glass-photo"></div>
           </div>
         </div>
         <div class="stage-bottom">
@@ -49,21 +46,22 @@
 
       <div class="workstation">
         <div class="sequence">
-          <ol class="steps" aria-label="Mixing progress" data-zh-label="调制进度">
-            <li aria-current="step" data-zh="量取">Measure</li>
-            <li data-zh="化糖">Dissolve</li>
-            <li data-zh="摇和">Shake</li>
-            <li data-zh="出杯">Serve</li>
-          </ol>
-          <button id="reset" class="reset" type="button" hidden data-zh-label="重置" aria-label="Reset">
-            <span aria-hidden="true">↺</span>
-          </button>
+          <h2 tabindex="-1" id="step-title" data-zh="自由调酒">Free pour</h2>
+          <div class="utilities">
+            <button id="undo" type="button" disabled data-zh="撤销">Undo</button>
+            <button id="reset" type="button" disabled data-zh="重置">Reset</button>
+          </div>
         </div>
         <div class="controls">
-          <h2 tabindex="-1" id="step-title" data-zh="倒入原料">Add your ingredients</h2>
           <div id="actions">
             <div id="ingredients" class="ingredients"></div>
-            <div id="tool-area" hidden></div>
+            <div class="tools" role="group" aria-label="Bar tools" data-zh-label="调酒工具">
+              <button id="ice" type="button" data-zh="加冰">Add ice</button>
+              <button id="stir" type="button" data-zh="搅拌">Stir</button>
+              <button id="shake" type="button" data-zh="摇和">Shake</button>
+              <button id="chill" type="button" aria-pressed="false" data-zh="冰杯">Chill glass</button>
+            </div>
+            <p class="tip" id="tip"></p>
           </div>
           <div id="results" hidden>
             <div id="scores" class="scores"></div>
@@ -73,8 +71,10 @@
               <p id="previous-note"></p>
             </div>
           </div>
-          <p class="tip" id="tip"></p>
-          <button id="advance" class="primary" type="button" disabled></button>
+          <div class="finish-actions">
+            <button id="advance" class="primary" type="button" disabled></button>
+            <button id="remix" type="button" hidden data-zh="沿用配方再调">Reuse these amounts</button>
+          </div>
           <span class="sr-only" id="announcement" role="status"></span>
         </div>
 

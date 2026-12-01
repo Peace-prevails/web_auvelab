@@ -1,56 +1,43 @@
 const $ = (id) => document.getElementById(id);
 const ingredients = [
-  { id: "rum", name: ["White rum", "白朗姆"], increment: 15, max: 105, color: "#ece4bb" },
-  { id: "lime", name: ["Lime juice", "青柠汁"], increment: 5, max: 45, color: "#b6cb48" },
-  { id: "sugar", name: ["Fine sugar", "细砂糖"], increment: 1, max: 6, color: "#fbf7e9" }
+  { id: "rum", name: ["White rum", "白朗姆"], increment: 15, swatch: "#e6d8ac" },
+  { id: "lime", name: ["Lime juice", "鲜青柠汁"], increment: 5, swatch: "#bbc44e" },
+  { id: "sugar", name: ["Fine sugar", "细砂糖"], increment: 1, swatch: "#faf5e9" },
+  { id: "syrup", name: ["Simple syrup", "糖浆"], increment: 5, swatch: "#cda767" },
+  { id: "water", name: ["Water", "水"], increment: 5, swatch: "#b9c9c7" }
 ];
-const steps = [...document.querySelectorAll(".steps li")];
 const stage = $("stage");
-const toolArea = $("tool-area");
+const instrument = stage.querySelector(".instrument");
+const iceCubes = [...stage.querySelectorAll(".ice i")];
 const advance = $("advance");
-const shakeLimit = 8;
+const limits = { liquid: 180, sugar: 8, ice: 4 };
 let run = newRun();
+let history = [];
 let previous = null;
 let animationTimer;
 let gestureStart;
 
 function newRun() {
-  return { step: 0, rum: 0, lime: 0, sugar: 0, dissolved: false, ice: false, shakes: 0, chilled: false };
+  return {
+    rum: 0, lime: 0, sugar: 0, syrup: 0, water: 0, undissolved: 0,
+    ice: 0, melt: 0, cold: 0, shakes: 0, stirred: 0, chilled: false, served: false
+  };
 }
 
-const ingredientRows = ingredients.map((item) => {
-  const row = document.createElement("div");
-  row.className = "ingredient";
-  row.innerHTML = '<span class="ingredient-name"><i class="swatch" aria-hidden="true"></i><span></span></span><span class="amount"></span><div class="adjust"><button type="button">−</button><button class="plus" type="button">+</button></div>';
-  row.querySelector(".swatch").style.setProperty("--swatch", item.color);
-  const [minus, plus] = row.querySelectorAll("button");
-  for (const [button, change] of [[minus, -item.increment], [plus, item.increment]]) {
-    button.addEventListener("click", () => {
-      run[item.id] += change;
-      render();
-      if (button.disabled) (change > 0 ? minus : plus).focus();
-      announce(locale(...item.name) + " · " + formatAmount(item));
-    });
-  }
-  $("ingredients").append(row);
-  return { item, name: row.querySelector(".ingredient-name span"), amount: row.querySelector(".amount"), minus, plus };
-});
+function volume(drink) {
+  return drink.rum + drink.lime + drink.syrup + drink.water + drink.melt;
+}
 
-const tool = document.createElement("button");
-tool.className = "tool";
-tool.type = "button";
-const meter = document.createElement("div");
-meter.className = "meter";
-meter.setAttribute("aria-hidden", "true");
-const meterFill = document.createElement("span");
-meter.append(meterFill);
-const toolCaption = document.createElement("p");
-toolCaption.className = "tool-caption";
-toolArea.append(tool, meter, toolCaption);
+function amountText(item, value) {
+  const unit = item.id === "sugar" ? locale(value === 1 ? "barspoon" : "barspoons", "吧勺") : "mL";
+  return value + " " + unit;
+}
 
-function formatAmount(item) {
-  const unit = item.id === "sugar" ? locale(run.sugar === 1 ? "barspoon" : "barspoons", "吧勺") : "mL";
-  return run[item.id] + " " + unit;
+function act(change, animation) {
+  history.push({ ...run });
+  change();
+  if (animation) animate(animation);
+  render();
 }
 
 function announce(message) {
@@ -58,71 +45,90 @@ function announce(message) {
 }
 
 function animate(className) {
-  clearTimeout(animationTimer);
-  stage.classList.remove("stirring", "shaking");
+  stopAnimation();
   void stage.offsetWidth;
   stage.classList.add(className);
-  animationTimer = setTimeout(() => stage.classList.remove(className), 550);
+  animationTimer = setTimeout(() => stage.classList.remove(className), 600);
 }
 
+function stopAnimation() {
+  clearTimeout(animationTimer);
+  stage.classList.remove("stirring", "shaking", "adding-ice", "adding-liquid");
+}
+
+const rows = ingredients.map((item) => {
+  const row = document.createElement("div");
+  row.className = "ingredient";
+  row.innerHTML = '<span class="ingredient-name"><i class="swatch" aria-hidden="true"></i><span></span></span><span class="amount"></span><button class="plus" type="button"></button>';
+  row.querySelector(".swatch").style.setProperty("--swatch", item.swatch);
+  const button = row.querySelector("button");
+  button.addEventListener("click", () => {
+    act(() => {
+      const oldVolume = volume(run);
+      run[item.id] += item.increment;
+      if (item.id === "sugar") run.undissolved += item.increment;
+      else run.cold *= oldVolume / volume(run);
+    }, item.id === "sugar" ? "" : "adding-liquid");
+    announce(locale(...item.name) + " · " + amountText(item, run[item.id]));
+  });
+  $("ingredients").append(row);
+  return { item, name: row.querySelector(".ingredient-name span"), amount: row.querySelector(".amount"), button };
+});
+
 function brewColor(drink) {
-  const limeShare = drink.lime / Math.max(1, drink.rum + drink.lime);
-  const hue = 47 + limeShare * 48;
-  const saturation = drink.lime ? 53 + limeShare * 22 - drink.shakes * 2.1 : 35;
-  const lightness = drink.lime ? 64 + drink.shakes * 2.3 - limeShare * 10 : 83;
-  return `hsl(${hue} ${saturation}% ${lightness}%)`;
+  const concentration = drink.lime / Math.max(1, volume(drink));
+  const haze = Math.min(1, concentration * 3.6 + Math.min(10, drink.shakes) * concentration * .16);
+  const hue = 51 + concentration * 37;
+  return `hsl(${hue} ${28 + haze * 33}% ${80 - haze * 12 + drink.cold * .07}%)`;
 }
 
 function renderStage() {
-  const glass = run.step >= 3;
-  const poured = run.step === 4;
-  const volume = run.rum + run.lime;
-  const dilution = 0.25 * (1 - Math.exp(-run.shakes / 3.4));
-  const displayedVolume = Math.round(volume * (1 + dilution));
-  const fill = glass && !poured ? 0 : Math.min(glass ? 90 : 83, displayedVolume * (glass ? .79 : .52));
-  stage.style.setProperty("--fill", fill + "%");
+  const liquid = volume(run);
+  const approximate = run.melt >= .5;
+  stage.style.setProperty("--fill", Math.min(run.served ? 84 : 82, liquid * (run.served ? .73 : .49)) + "%");
   stage.style.setProperty("--brew", brewColor(run));
-  stage.classList.toggle("empty", !volume);
-  stage.classList.toggle("sugared", run.sugar > 0 && !run.dissolved);
-  stage.classList.toggle("iced", run.ice && !glass);
-  stage.classList.toggle("closed", run.shakes > 0 && !glass);
-  stage.classList.toggle("can-shake", run.step === 2 && run.ice && run.shakes < shakeLimit);
-  stage.classList.toggle("glass", glass);
-  stage.classList.toggle("chilled", run.chilled);
-  stage.classList.toggle("poured", poured);
-  $("vessel-name").textContent = glass ? locale("COUPE", "鸡尾酒杯") : locale("SHAKER", "摇酒壶");
-  $("readout").textContent = glass && !poured ? "0 mL" : (run.shakes ? "≈ " : "") + displayedVolume + " mL";
+  stage.style.setProperty("--cloudiness", Math.min(.79, .19 + (run.lime + run.syrup) / Math.max(1, liquid) * 1.2 + run.cold / 650));
+  stage.classList.toggle("empty", !liquid);
+  stage.classList.toggle("sugared", run.undissolved > .1 && !run.served);
+  stage.classList.toggle("can-shake", !run.served && liquid > 0);
+  stage.classList.toggle("glass", run.served);
+  stage.classList.toggle("chilled", run.served && run.chilled);
+  stage.classList.toggle("poured", run.served);
+  iceCubes.forEach((cube, index) => { cube.hidden = run.served || index >= Math.ceil(run.ice); });
 
-  let status = locale("EMPTY", "空壶");
-  if (volume || run.sugar) status = locale("MIXING", "混合中");
-  if (run.dissolved) status = locale("SUGAR DISSOLVED", "糖已溶解");
-  if (run.ice) status = locale("ON ICE", "已加冰");
-  if (run.shakes) status = locale("IN THE SHAKER", "正在摇和");
-  if (glass) status = run.chilled ? locale("CHILLED GLASS", "已冰杯") : locale("EMPTY GLASS", "空杯");
-  if (poured) status = locale("SERVED", "已出杯");
+  $("vessel-name").textContent = run.served ? locale("COUPE", "鸡尾酒杯") : locale("MIXING GLASS", "调酒杯");
+  $("readout").textContent = (approximate ? "≈ " : "") + Math.round(liquid) + " mL";
+  let status = locale("Empty", "空杯");
+  if (liquid || run.sugar) status = locale("On the bar", "调制中");
+  if (run.ice) status = locale("On ice", "已加冰");
+  if (run.shakes) status = locale("Shaken", "已摇和");
+  else if (run.stirred) status = locale("Stirred", "已搅拌");
+  if (run.served) status = run.chilled ? locale("Chilled coupe", "冰杯出杯") : locale("Served", "已出杯");
   $("stage-state").textContent = status;
 }
 
 function profile(drink) {
-  const relativeSweetness = drink.sugar * 10 / drink.lime;
-  const relativeStrength = drink.rum / drink.lime;
-  const balance = relativeSweetness < .78 ? locale("Tart", "偏酸")
-    : relativeSweetness > 1.26 ? locale("Sweet", "偏甜") : locale("Near classic", "接近经典");
-  const base = relativeStrength > 3.6 ? locale("Rum-forward", "朗姆更突出")
-    : relativeStrength < 2.5 ? locale("Lime-forward", "青柠更突出") : locale("Near classic", "接近经典");
-  const shake = drink.shakes < 5 ? locale("Lighter chill & dilution", "降温与稀释较少")
-    : locale("More chill & dilution", "降温与稀释较多");
-  return { relativeSweetness, balance, base, shake };
+  const dissolvedSugar = drink.sugar - drink.undissolved + drink.syrup / 5;
+  const sweetness = dissolvedSugar * 10 / Math.max(1, drink.lime);
+  let balance = sweetness < .78 ? locale("Tart", "偏酸")
+    : sweetness > 1.26 ? locale("Sweet", "偏甜") : locale("Balanced", "酸甜接近经典");
+  if (!drink.lime) balance = dissolvedSugar > 0 ? locale("Sweet, no citrus", "有甜味，缺少酸度") : locale("No citrus or sweetness", "没有青柠酸味或甜味");
+  const dilution = (drink.water + drink.melt) / volume(drink);
+  return { sweetness, balance, dilution };
 }
 
 function renderResult() {
   const current = profile(run);
-  $("scores").replaceChildren();
-  for (const [label, value] of [
-    [locale("Sweet–sour balance", "酸甜平衡"), current.balance],
-    [locale("Rum to lime", "朗姆与青柠"), current.base],
-    [locale("Shake", "摇和"), current.shake]
-  ]) {
+  const texture = run.undissolved > .1 ? locale("Sugar left in the shaker", "调酒杯里有未溶的糖")
+    : run.shakes > 0 ? locale("Shaken", "已摇和") : run.stirred > 0 ? locale("Stirred", "已搅拌") : locale("Direct pour", "直接出杯");
+  const temperature = run.cold > 55 ? locale("Well chilled", "充分降温") : run.cold > 20 ? locale("Lightly chilled", "略有降温") : locale("Little cooling", "降温较少");
+  const scores = [
+    [locale("Balance", "酸甜"), current.balance],
+    [locale("Technique", "手法"), texture],
+    [locale("Chill", "冷却"), temperature],
+    [locale("Added water (sim.)", "加水与融冰（模拟）"), Math.round(current.dilution * 100) + "%"]
+  ];
+  $("scores").replaceChildren(...scores.map(([label, value]) => {
     const row = document.createElement("p");
     const name = document.createElement("span");
     const score = document.createElement("strong");
@@ -130,159 +136,128 @@ function renderResult() {
     name.textContent = label;
     score.textContent = value;
     row.append(name, score);
-    $("scores").append(row);
-  }
-  $("result-note").textContent = ingredients.map((item) => formatAmount(item)).join(" · ");
+    return row;
+  }));
+  $("result-note").textContent = ingredients.filter((item) => run[item.id])
+    .map((item) => locale(...item.name) + " " + amountText(item, run[item.id])).join(" · ");
   const comparison = $("comparison");
   comparison.hidden = !previous;
   if (previous) {
     const last = profile(previous);
-    const difference = current.relativeSweetness - last.relativeSweetness;
-    const comparisonText = difference > .06 ? locale("Sweeter than last round", "比上一杯更甜")
-      : difference < -.06 ? locale("Tarter than last round", "比上一杯更酸")
-      : locale("Similar sweet–sour balance", "酸甜与上一杯接近");
-    const shakeText = run.shakes > previous.shakes ? locale("more shaking", "摇得更久")
-      : run.shakes < previous.shakes ? locale("less shaking", "摇得更短")
-      : locale("same shake", "摇和程度相同");
+    const sweetnessChange = current.sweetness - last.sweetness;
+    const sweetness = sweetnessChange > .08 ? locale("Sweeter", "更甜")
+      : sweetnessChange < -.08 ? locale("Less sweet", "甜度更低") : locale("Similar sweetness", "甜度接近");
+    const dilutionChange = current.dilution - last.dilution;
+    const dilution = dilutionChange > .025 ? locale("more diluted", "稀释更多")
+      : dilutionChange < -.025 ? locale("less diluted", "稀释更少") : locale("similar dilution", "稀释接近");
     comparison.style.setProperty("--previous", brewColor(previous));
     comparison.style.setProperty("--current", brewColor(run));
-    $("previous-note").textContent = comparisonText + " · " + shakeText;
+    $("previous-note").textContent = locale("Versus last glass", "相比上一杯") + " · " + sweetness + " · " + dilution;
   }
 }
 
 function render() {
-  const { step, dissolved, ice, shakes, chilled } = run;
-  for (const [index, element] of steps.entries()) {
-    if (step === index) element.setAttribute("aria-current", "step");
-    else element.removeAttribute("aria-current");
-    element.classList.toggle("done", index < step);
-  }
-  for (const { item, name, amount, minus, plus } of ingredientRows) {
+  const liquid = volume(run);
+  for (const { item, name, amount, button } of rows) {
     const label = locale(...item.name);
-    const englishUnit = item.id === "sugar" ? " barspoon of " : " milliliters of ";
+    const portion = amountText(item, item.increment);
     name.textContent = label;
-    amount.textContent = formatAmount(item);
-    minus.setAttribute("aria-label", locale("Remove " + item.increment + englishUnit + label, "减少" + label + " " + item.increment + " " + (item.id === "sugar" ? "吧勺" : "mL")));
-    plus.setAttribute("aria-label", locale("Add " + item.increment + englishUnit + label, "加入" + label + " " + item.increment + " " + (item.id === "sugar" ? "吧勺" : "mL")));
-    minus.disabled = run[item.id] === 0;
-    plus.disabled = run[item.id] === item.max;
+    amount.textContent = item.id === "sugar" ? String(run.sugar) : run[item.id] + " mL";
+    button.textContent = "+" + (item.id === "sugar" ? locale("1 bsp", "1 吧勺") : portion);
+    button.setAttribute("aria-label", locale("Add " + portion + " " + label, "加入" + portion + label));
+    button.disabled = item.id === "sugar" ? run.sugar >= limits.sugar : liquid + item.increment > limits.liquid;
   }
+  $("step-title").textContent = run.served ? locale("Your glass", "这一杯") : locale("Free pour", "自由调酒");
+  $("actions").hidden = run.served;
+  $("results").hidden = !run.served;
+  $("undo").disabled = !history.length;
+  $("reset").disabled = !liquid && !run.sugar && !run.ice && !run.chilled;
+  $("ice").disabled = run.ice > limits.ice - 1;
+  $("ice").textContent = run.ice > 0 ? locale("Ice", "加冰") + " · " + Math.ceil(run.ice) : locale("Add ice", "加冰");
+  $("stir").disabled = !liquid;
+  $("shake").disabled = !liquid;
+  $("chill").setAttribute("aria-pressed", String(run.chilled));
+  advance.textContent = run.served ? locale("New glass", "新开一杯")
+    : run.ice > 0 ? locale("Strain & serve", "滤冰出杯") : locale("Serve", "出杯");
+  advance.disabled = !liquid;
+  $("remix").hidden = !run.served;
 
-  const titles = [
-    ["Add your ingredients", "倒入原料"],
-    ["Dissolve the sugar", "搅拌化糖"],
-    ["Shake it cold", "加冰摇和"],
-    ["Serve it up", "滤出鸡尾酒"],
-    ["Your Daiquiri", "你的 Daiquiri"]
-  ];
-  $("step-title").textContent = locale(...titles[step]);
-  $("ingredients").hidden = step !== 0;
-  $("actions").hidden = step === 4;
-  $("results").hidden = step !== 4;
-  toolArea.hidden = step === 0;
-  $("tip").hidden = step === 4;
-  $("reset").hidden = step === 0 && !ingredients.some((item) => run[item.id]);
-  tool.disabled = false;
-  toolCaption.hidden = !(step === 2 && ice);
-  meter.hidden = toolCaption.hidden;
-  meterFill.style.width = (shakes / shakeLimit * 100) + "%";
-
-  if (step === 0) {
-    advance.textContent = locale("Ready to stir", "开始搅拌");
-    advance.disabled = !ingredients.every((item) => run[item.id] > 0);
-    $("tip").textContent = locale("Pour a little of each. Try more lime for a sharper drink.", "三种都加一点。想让这杯更酸，可以多加些青柠。");
-  } else if (step === 1) {
-    tool.textContent = dissolved ? locale("Sugar dissolved", "糖已溶解") : locale("Stir", "搅拌");
-    tool.disabled = dissolved;
-    advance.textContent = locale("Move to ice", "准备加冰");
-    advance.disabled = !dissolved;
-    $("tip").textContent = locale("Dissolve the grains before you chill the mix.", "趁酒液还没降温，先把糖粒搅溶。");
-  } else if (step === 2) {
-    tool.textContent = ice ? locale("Shake", "摇一下") : locale("Add ice", "加冰");
-    tool.disabled = shakes >= shakeLimit;
-    toolCaption.textContent = locale("Shake progress", "摇和进度") + " · " + shakes + " / " + shakeLimit;
-    advance.textContent = locale("Set down the shaker", "放下摇酒壶");
-    advance.disabled = !shakes;
-    $("tip").textContent = locale("Swipe the shaker or tap Shake. Ice chills and dilutes the drink.", "左右滑动摇酒壶，或点「摇一下」。冰会降温，也会稀释酒液。");
-  } else if (step === 3) {
-    tool.textContent = chilled ? locale("Glass chilled", "已冰杯") : locale("Chill the coupe", "冰镇酒杯");
-    tool.disabled = chilled;
-    advance.textContent = locale("Strain into the coupe", "滤入酒杯");
-    advance.disabled = !chilled;
-    $("tip").textContent = locale("A chilled glass helps keep it cold. The strainer holds back the ice.", "冰杯能延缓回温，滤冰器会把冰留在壶里。");
-  } else {
-    advance.textContent = locale("Mix another", "再调一杯");
-    advance.disabled = false;
-    renderResult();
-  }
+  let tip = locale("Mix in any order. Serve whenever you like.", "原料和手法可以随时搭配，想出杯就出杯。");
+  if (run.undissolved > .1 && liquid) tip = locale("Sugar grains are still visible. Stir or shake to dissolve them.", "杯底还有糖粒，可以搅拌或摇和让它溶解。");
+  else if (run.ice > 0 && liquid) tip = locale("Drag the glass sideways to shake. Ice chills and dilutes.", "左右拖动调酒杯也能摇和。冰会降温，也会稀释酒液。");
+  $("tip").textContent = tip;
+  if (run.served) renderResult();
   renderStage();
 }
 
-const instrument = stage.querySelector(".instrument");
+function agitate(method) {
+  if (run.served || !volume(run)) return;
+  const shake = method === "shake";
+  act(() => {
+    if (shake) run.shakes++;
+    else run.stirred++;
+    const melt = Math.min(run.ice * 9, (shake ? 4.2 : 2.1) * (1 - run.cold / 115));
+    run.melt += melt;
+    run.ice -= melt / 9;
+    run.cold = Math.min(100, run.cold + melt * 4.1);
+    run.undissolved = Math.max(0, run.undissolved - (run.cold > 30 ? .6 : shake ? 1.4 : 1));
+  }, shake ? "shaking" : "stirring");
+  announce(locale(shake ? "Shaken" : "Stirred", shake ? "摇和一次" : "搅拌一次"));
+}
+
 instrument.addEventListener("pointerdown", (event) => {
   if (!stage.classList.contains("can-shake") || !event.isPrimary || event.button !== 0) return;
   gestureStart = event.clientX;
   instrument.setPointerCapture(event.pointerId);
 });
 instrument.addEventListener("pointermove", (event) => {
-  if (!event.isPrimary || gestureStart === undefined || Math.abs(event.clientX - gestureStart) < 36) return;
+  if (!event.isPrimary || gestureStart === undefined || Math.abs(event.clientX - gestureStart) < 38) return;
   gestureStart = event.clientX;
-  if (stage.classList.contains("can-shake")) shake();
+  agitate("shake");
 });
 for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
   instrument.addEventListener(eventName, () => { gestureStart = undefined; });
 }
 
-function shake() {
-  run.shakes++;
-  animate("shaking");
+$("ice").addEventListener("click", () => {
+  act(() => { run.ice++; }, "adding-ice");
+  announce(locale("Ice added", "加了一块冰"));
+});
+$("stir").addEventListener("click", () => agitate("stir"));
+$("shake").addEventListener("click", () => agitate("shake"));
+$("chill").addEventListener("click", () => act(() => { run.chilled = !run.chilled; }));
+$("undo").addEventListener("click", () => {
+  if (!history.length) return;
+  run = history.pop();
+  stopAnimation();
   render();
-  announce(locale("Shake", "摇和") + " · " + run.shakes + " / " + shakeLimit);
-}
-
-tool.addEventListener("click", () => {
-  if (run.step === 1) {
-    run.dissolved = true;
-    animate("stirring");
-    announce(locale("Sugar dissolved", "糖已溶解"));
-  } else if (run.step === 2) {
-    if (run.ice) {
-      shake();
-      if (tool.disabled) advance.focus();
-      return;
-    } else {
-      run.ice = true;
-      announce(locale("Ice added", "已加冰"));
-    }
-  } else if (run.step === 3) {
-    run.chilled = true;
-    announce(locale("Glass chilled", "已冰杯"));
-  }
-  render();
-  if (tool.disabled) advance.focus();
+  announce(locale("Last action undone", "已撤销上次操作"));
 });
 
-function reset() {
-  if (run.step === 4) previous = run;
+function reset(reuse = false) {
+  const last = run;
+  if (run.served) previous = run;
   run = newRun();
+  if (reuse) {
+    for (const { id } of ingredients) run[id] = last[id];
+    run.undissolved = run.sugar;
+  }
+  if (last.served) history = [];
+  else history.push(last);
   gestureStart = undefined;
-  clearTimeout(animationTimer);
-  stage.classList.remove("stirring", "shaking");
+  stopAnimation();
   render();
   $("step-title").focus({ preventScroll: true });
 }
 
 advance.addEventListener("click", () => {
-  if (run.step === 4) {
-    reset();
-    return;
+  if (run.served) reset();
+  else {
+    act(() => { run.served = true; });
+    $("step-title").focus({ preventScroll: true });
   }
-  run.step++;
-  render();
-  $("step-title").focus({ preventScroll: true });
 });
-
-$("reset").addEventListener("click", reset);
-
+$("reset").addEventListener("click", () => reset());
+$("remix").addEventListener("click", () => reset(true));
 document.addEventListener("localechange", render);
 render();
