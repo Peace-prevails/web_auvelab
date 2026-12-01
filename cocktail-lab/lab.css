@@ -82,8 +82,7 @@ h1 { font: italic 400 clamp(6rem, 10.7vw, 10rem)/.79 var(--display); letter-spac
 .liquid::before { content: ""; position: absolute; inset: -.25rem 0 auto; height: .65rem; border-radius: 50%; background: #f5ffd384; }
 .empty .liquid { transition: none; }
 .sugar { opacity: 0; position: absolute; bottom: .06rem; left: 11%; width: 78%; height: 1rem; border-radius: 45%; background: radial-gradient(circle, #f5f0cb 0 1px, transparent 1.5px) 0 0 / 4px 4px; transition: opacity .25s; }
-.sugared .empty .liquid { transition: none; }
-.sugar { opacity: .8; }
+.sugared .sugar { opacity: .8; }
 .ice { position: absolute; inset: auto 8% 12%; height: 50%; opacity: 0; transition: opacity .3s; }
 .iced .ice { opacity: 1; }
 .ice i { position: absolute; display: block; width: 2.05rem; aspect-ratio: 1; border: 1px solid #f0ffe0cf; border-radius: .4rem; box-shadow: inset .2rem -.2rem .5rem #dff8d752; background: linear-gradient(130deg, #e8ffe78c, #ceefe02b); transform: rotate(var(--turn)); }
