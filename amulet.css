@@ -1,0 +1,47 @@
+.amulet {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr;
+  align-items: center;
+  gap: clamp(.85rem, 2.4vw, 1.65rem);
+  margin: 1.4rem 0 .5rem;
+  padding: 1.05rem 0;
+  border-block: 1px solid #ad855145;
+}
+.amulet-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  background: radial-gradient(ellipse, #ecc58313, transparent 71%);
+}
+.amulet-plate::before {
+  content: "";
+  position: absolute;
+  inset: 5% 15%;
+  z-index: -1;
+  border: 1px solid #b9915b80;
+  border-radius: 50% 50% 43% 43% / 45% 45% 55% 55%;
+}
+.amulet-plate img { position: absolute; display: block; object-fit: contain; }
+.amulet-top { inset: 10% auto auto 32%; width: 36%; height: 22%; }
+.amulet-center { inset: 31% auto auto 17%; width: 66%; height: 34%; }
+.amulet-bottom { inset: 64% auto auto 32%; width: 36%; height: 22%; }
+.amulet-side { top: 43%; width: 11%; height: 13%; }
+.amulet-side-left { left: 8%; }
+.amulet-side-right { right: 8%; }
+.amulet-plate[data-form="open"]::before {
+  inset: 7% 20% 6% 12%;
+  rotate: -13deg;
+  border-right-color: transparent;
+}
+.amulet-plate[data-form="open"] .amulet-top { translate: 18% 0; rotate: 8deg; }
+.amulet-plate[data-form="open"] .amulet-bottom { translate: -17% 0; rotate: -13deg; }
+.amulet-plate[data-form="open"] .amulet-side-right { top: 32%; right: 12%; }
+.amulet-plate[data-form="arched"]::before { border-radius: 52% 52% 15% 15% / 48% 48% 18% 18%; }
+.amulet figcaption { display: grid; gap: .37rem; margin: 0; color: var(--muted); text-align: left; letter-spacing: normal; font-size: .9rem; }
+.amulet-label { color: var(--gold); font-size: .82rem; }
+.amulet figcaption strong { color: var(--gold-light); font: 400 1.6rem/1.18 var(--display); }
+@media (max-width: 24rem) {
+  .amulet { grid-template-columns: 6.5rem 1fr; gap: .65rem; }
+  .amulet figcaption strong { font-size: 1.35rem; }
+}

@@ -200,6 +200,7 @@ function showResult(navigate = true) {
   byId("result-caption").textContent = locale(...character.role);
   byId("result-myth").textContent = locale(...character.myth);
   byId("result-reason").textContent = locale(...character.reason);
+  renderCharm(key, choices);
   if (navigate) showView("result", heading);
 }
 

@@ -31,8 +31,11 @@
       "publisher": { "@type": "Organization", "name": "Auve Lab" }
     }
   </script>
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="amulet.css">
   <script src="locale.js" defer></script>
+  <script src="amulet.js" defer></script>
   <script src="oracle.js" defer></script>
 </head>
 <body>
@@ -97,6 +100,20 @@
           <h1 id="result-title" tabindex="-1"></h1>
           <p class="myth-copy" id="result-myth"></p>
           <p class="match-note" id="result-reason"></p>
+          <figure class="amulet">
+            <div class="amulet-plate" id="amulet-plate" aria-hidden="true">
+              <img class="amulet-top" alt="">
+              <img class="amulet-side amulet-side-left" alt="">
+              <img class="amulet-center" alt="">
+              <img class="amulet-side amulet-side-right" alt="">
+              <img class="amulet-bottom" alt="">
+            </div>
+            <figcaption>
+              <span class="amulet-label" data-zh="你的专属幸运符">Your lucky charm</span>
+              <strong id="amulet-name"></strong>
+              <span id="amulet-note"></span>
+            </figcaption>
+          </figure>
           <div class="result-actions">
             <button class="primary-button" id="restart" type="button"><span data-zh="重来">Begin again</span><span class="button-mark" aria-hidden="true">✦</span></button>
             <button class="text-button" type="button" data-gallery data-zh="图鉴">The gallery</button>
