@@ -5,24 +5,37 @@ const charmTraits = {
   hestia: { column: 1, form: "oval", name: ["The Held Flame", "守火之印"], note: ["A place for warmth to return to.", "给温暖留一个可以归来的地方。"] }
 };
 
+const charmMarks = ["dot", "double-dot", "stroke", "ring"];
+const charmSpacing = [36, 41, 47, 52];
+const charmFrames = ["slender", "soft", "broad", "deep"];
+
 function charmParts(key, answers) {
   const trait = charmTraits[key];
-  let upper = charmTraits[answers[1] ?? key].column;
-  if (trait.form !== "open" && upper === 2) upper = 3;
-  let lower = charmTraits[answers[4] ?? key].column;
-  if (trait.form !== "open" && lower === 2) lower = 1;
-  if (trait.form === "open") lower = 2;
-  const side = answers[0] === answers[3] ? "double-dot" : "dot";
-  return { trait, images: {
-    top: `top-${upper}`, center: `heart-${trait.column}`, bottom: `foot-${lower}`,
-    "side-left": side, "side-right": trait.form === "open" ? "stroke" : side
-  }};
+  const [mark, head, frame, spacing, foot] = Array.from(
+    { length: 5 }, (_, index) => (charmTraits[answers[index]] ?? trait).column
+  );
+  const symmetric = trait.form !== "open";
+  const twinHead = symmetric && head === 2;
+  const twinFoot = symmetric && foot === 2;
+  const side = charmMarks[mark];
+  return {
+    trait, twinHead, twinFoot, frame: charmFrames[frame], spacing: charmSpacing[spacing],
+    images: {
+      top: `top-${twinHead ? 3 : head}`, center: `heart-${trait.column}`,
+      bottom: `foot-${twinFoot ? 1 : foot}`, "side-left": side,
+      "side-right": symmetric ? side : charmMarks[(mark + 1) % charmMarks.length]
+    }
+  };
 }
 
 function renderCharm(key, answers) {
-  const { trait, images } = charmParts(key, answers);
+  const { trait, images, twinHead, twinFoot, frame, spacing } = charmParts(key, answers);
   const plate = document.getElementById("amulet-plate");
   plate.dataset.form = trait.form;
+  plate.dataset.frame = frame;
+  plate.classList.toggle("twin-head", twinHead);
+  plate.classList.toggle("twin-foot", twinFoot);
+  plate.style.setProperty("--mark-height", `${spacing}%`);
   for (const [slot, file] of Object.entries(images)) {
     const image = plate.querySelector(`.amulet-${slot}`);
     const src = `assets/amulets/${file}.png`;

@@ -17,7 +17,7 @@
 .amulet-plate::before {
   content: "";
   position: absolute;
-  inset: 5% 15%;
+  inset: var(--rim-top, 5%) var(--rim-side, 15%) var(--rim-bottom, 5%);
   z-index: -1;
   border: 1px solid #b9915b80;
   border-radius: 50% 50% 43% 43% / 45% 45% 55% 55%;
@@ -26,17 +26,21 @@
 .amulet-top { inset: 10% auto auto 32%; width: 36%; height: 22%; }
 .amulet-center { inset: 31% auto auto 17%; width: 66%; height: 34%; }
 .amulet-bottom { inset: 64% auto auto 32%; width: 36%; height: 22%; }
-.amulet-side { top: 43%; width: 11%; height: 13%; }
+.amulet-side { top: var(--mark-height, 43%); width: 11%; height: 13%; }
 .amulet-side-left { left: 8%; }
-.amulet-side-right { right: 8%; }
+.amulet-side-right { right: 8%; scale: -1 1; }
+.amulet-plate[data-frame="slender"] { --rim-side: 20%; }
+.amulet-plate[data-frame="broad"] { --rim-side: 10%; }
+.amulet-plate[data-frame="deep"] { --rim-top: 1%; --rim-bottom: 1%; }
+.amulet-plate.twin-head .amulet-top, .amulet-plate.twin-foot .amulet-bottom { scale: .72; }
 .amulet-plate[data-form="open"]::before {
-  inset: 7% 20% 6% 12%;
+  inset: calc(var(--rim-top, 5%) + 2%) calc(var(--rim-side, 15%) + 5%) calc(var(--rim-bottom, 5%) + 1%) calc(var(--rim-side, 15%) - 3%);
   rotate: -13deg;
   border-right-color: transparent;
 }
 .amulet-plate[data-form="open"] .amulet-top { translate: 18% 0; rotate: 8deg; }
 .amulet-plate[data-form="open"] .amulet-bottom { translate: -17% 0; rotate: -13deg; }
-.amulet-plate[data-form="open"] .amulet-side-right { top: 32%; right: 12%; }
+.amulet-plate[data-form="open"] .amulet-side-right { top: calc(var(--mark-height, 43%) - 11%); right: 12%; scale: 1; }
 .amulet-plate[data-form="arched"]::before { border-radius: 52% 52% 15% 15% / 48% 48% 18% 18%; }
 .amulet figcaption { display: grid; gap: .37rem; margin: 0; color: var(--muted); text-align: left; letter-spacing: normal; font-size: .9rem; }
 .amulet-label { color: var(--gold); font-size: .82rem; }
