@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171310">
+  <title data-zh="神话之镜 · 希腊神话角色测试 | Auve Lab">The Mythic Mirror · Greek Mythology Quiz | Auve Lab</title>
+  <meta name="description" content="The Mythic Mirror is a Greek mythology quiz by Auve Lab. Answer five questions to meet a mythological figure and discover their story and oil portrait." data-zh-content="《神话之镜》是 Auve Lab 的希腊神话互动问答。做五道选择题，遇见与你相契的神话人物，读他们的故事，欣赏角色油画。">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Auve Lab">
+  <meta property="og:title" content="The Mythic Mirror · Greek Mythology Quiz" data-zh-content="神话之镜 · 希腊神话角色测试">
+  <meta property="og:description" content="The Mythic Mirror is a Greek mythology quiz by Auve Lab. Answer five questions to meet a mythological figure and discover their story and oil portrait." data-zh-content="《神话之镜》是 Auve Lab 的希腊神话互动问答。做五道选择题，遇见与你相契的神话人物，读他们的故事，欣赏角色油画。">
+  <meta property="og:locale" content="en_US" data-zh-content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_CN" data-zh-content="en_US">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Peace-prevails/web_auvelab/main/assets/olympus.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="934">
+  <meta property="og:image:alt" content="A traveler faces a mountaintop temple at dawn in an oil painting." data-zh-content="油画中，一位旅人望向晨光里的山巅神庙。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "The Mythic Mirror",
+      "alternateName": "神话之镜",
+      "description": "The Mythic Mirror is a Greek mythology quiz by Auve Lab. Answer five questions to meet a mythological figure and discover their story and oil portrait.",
+      "inLanguage": ["en", "zh-CN"],
+      "about": { "@type": "Thing", "name": "Greek mythology" },
+      "publisher": { "@type": "Organization", "name": "Auve Lab" }
+    }
+  </script>
+  <link rel="canonical" href="https://auvelab.com/mythic-mirror">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="amulet.css">
+  <script src="locale.js" defer></script>
+  <script src="amulet.js" defer></script>
+  <script src="oracle.js" defer></script>
+</head>
+<body>
+  <div class="exhibition">
+    <header class="masthead">
+      <a class="wordmark" href="./" data-language-page="./" aria-label="Auve Lab home" data-zh-label="Auve Lab 首页">
+        <span class="seal" aria-hidden="true">✦</span>
+        <span>AUVE<span class="wordmark-space"> </span>LAB</span>
+      </a>
+      <nav class="masthead-links" aria-label="Site navigation" data-zh-label="网站导航">
+        <a class="studio-link" href="studio.html" data-language-page="studio.html" data-zh="工作室">Studio</a>
+        <button class="gallery-button" type="button" data-gallery>
+          <span class="gallery-icon" aria-hidden="true"></span><span data-zh="图鉴">Gallery</span>
+        </button>
+        <a class="language-link" href="?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文" data-language-switch>中文</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="home view" id="home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-content">
+            <h1 id="home-title" tabindex="-1">
+              <span data-zh="往奥林匹斯去">Who are you</span>
+              <em data-zh="">in Greek myth?</em>
+            </h1>
+            <p class="hero-description" data-zh="你会在那里遇见谁？">Take a short quiz to find the Greek god or goddess you’re most like.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="start" type="button"><span data-zh="入场">Find my match</span><span class="button-mark" aria-hidden="true">✦</span></button>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="painting-frame">
+              <img class="hero-image" src="assets/olympus.webp" alt="A lone traveler looks toward a mountaintop temple in the golden light of dawn." data-zh-alt="金色晨光里，一位旅人望向山巅的神庙。" fetchpriority="high" width="1400" height="934">
+            </div>
+            <figcaption><cite data-zh="通往奥林匹斯">The Road to Olympus</cite></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="quiz view" id="quiz" aria-labelledby="question-title" hidden>
+        <div class="progress-segments" id="progress-segments" aria-hidden="true"></div>
+        <h1 id="question-title" tabindex="-1"></h1>
+        <form id="quiz-form">
+          <fieldset aria-labelledby="question-title">
+            <div class="options" id="options"></div>
+          </fieldset>
+          <div class="quiz-actions">
+            <button type="button" class="text-button" id="back">Back</button>
+            <button type="submit" class="primary-button" id="next" disabled><span id="next-label">Continue</span><span class="button-mark" aria-hidden="true">✦</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="result view" id="result" aria-labelledby="result-title" hidden>
+        <figure class="result-figure">
+          <div class="painting-frame"><img id="result-image" alt="" width="800" height="1000"></div>
+          <figcaption><cite id="result-caption"></cite></figcaption>
+        </figure>
+        <div class="result-content">
+          <h1 id="result-title" tabindex="-1"></h1>
+          <p class="myth-copy" id="result-myth"></p>
+          <p class="match-note" id="result-reason"></p>
+          <figure class="amulet">
+            <div class="amulet-plate" id="amulet-plate" aria-hidden="true">
+              <img class="amulet-top" alt="">
+              <img class="amulet-side amulet-side-left" alt="">
+              <img class="amulet-center" alt="">
+              <img class="amulet-side amulet-side-right" alt="">
+              <img class="amulet-bottom" alt="">
+            </div>
+            <figcaption>
+              <span class="amulet-label" data-zh="你的专属幸运符">Your lucky charm</span>
+              <strong id="amulet-name"></strong>
+              <span id="amulet-note"></span>
+            </figcaption>
+          </figure>
+          <div class="result-actions">
+            <button class="primary-button" id="restart" type="button"><span data-zh="重来">Begin again</span><span class="button-mark" aria-hidden="true">✦</span></button>
+            <button class="text-button" type="button" data-gallery data-zh="图鉴">The gallery</button>
+          </div>
+        </div>
+      </section>
+
+      <noscript><p class="noscript-message">Turn on JavaScript to enter. 请启用 JavaScript 后入场。</p></noscript>
+    </main>
+  </div>
+
+  <dialog class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-shell">
+      <header class="gallery-header">
+        <h2 id="gallery-title" tabindex="-1" autofocus data-zh="图鉴">The Gallery</h2>
+        <button class="close-button" id="gallery-close" type="button" aria-label="Close gallery" data-zh-label="关闭图鉴">×</button>
+      </header>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-detail" id="gallery-detail" hidden>
+        <img id="detail-image" width="800" height="1000" alt="">
+        <div>
+          <h3 id="detail-title" tabindex="-1"></h3>
+          <p class="myth-copy" id="detail-myth"></p>
+          <p class="detail-source"><a id="detail-source" target="_blank" rel="noopener"></a></p>
+          <button class="text-button" type="button" id="all-characters" data-zh="返回图鉴">Back to gallery</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

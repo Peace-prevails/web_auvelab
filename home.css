@@ -1,0 +1,61 @@
+@font-face {
+  font-family: "WenKai";
+  src: url("assets/wenkai-mirror.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #f4eee1;
+  --ink: #29261d;
+  --mute: #605648;
+  --rust: #824432;
+  --rule: #c8bcab;
+  --heading: "Baskerville", "Iowan Old Style", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 88% 4%, #dedbc0 0, transparent 48rem), var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
+.wrap { width: min(73rem, calc(100% - 5rem)); margin-inline: auto; }
+.site-header { min-height: 5.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--rule); }
+.site-header a { text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .7rem; font: 600 1.42rem/1 var(--heading); white-space: nowrap; }
+.brand img { display: block; border-radius: .65rem; }
+nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); align-items: center; font-size: .9rem; }
+nav a { padding-block: .55rem; }
+nav a:hover, .language { color: var(--rust); }
+.intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; gap: 2rem; padding-block: clamp(3.4rem, 8vw, 7rem) clamp(2.8rem, 6vw, 5.4rem); }
+h1 { margin: 0; font: 400 clamp(3.6rem, 8vw, 7.5rem)/.85 var(--heading); letter-spacing: -.055em; }
+:lang(zh-CN) h1 { font: 400 clamp(2.75rem, 5.8vw, 5.5rem)/1.03 "WenKai", "Songti SC", serif; letter-spacing: -.055em; max-width: 8.8em; }
+.intro p { max-width: 29ch; margin: 0 0 .14rem; color: var(--mute); font-size: clamp(1rem, 1.8vw, 1.24rem); }
+.collection { border-top: 1px solid var(--rule); padding: 1.05rem 0 4rem; }
+.collection h2 { margin: 0 0 1.3rem; color: var(--rust); font-size: .92rem; font-weight: 600; }
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: clamp(1.25rem, 3.5vw, 3rem); margin: 0; padding: 0; list-style: none; }
+.app { position: relative; display: block; text-decoration: none; border-radius: .95rem; background: #f9f4e8; box-shadow: 0 3px 12px #4d342518; transform-origin: center center; transition: transform .28s cubic-bezier(.2,.8,.25,1), box-shadow .28s; }
+@media (hover: hover) { .app:hover { z-index: 1; transform: scale(1.055); box-shadow: 0 16px 34px #4d342530; } }
+.app:focus-visible { z-index: 1; transform: scale(1.055); box-shadow: 0 16px 34px #4d342530; }
+.app:active { transform: scale(1.015); }
+.app-cover { position: relative; overflow: hidden; border-radius: .95rem .95rem 0 0; aspect-ratio: 1.55; background: #483824; }
+.app-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 56% 46%; }
+.app-open { position: absolute; right: .75rem; bottom: .75rem; padding: .22rem .7rem; border-radius: 3rem; background: #262016ed; color: #fff2d5; font-size: .82rem; }
+.app-copy { padding: .92rem 1.05rem 1.15rem; }
+.app-copy h3 { margin: 0 0 .26rem; font: 500 1.65rem/1.1 var(--heading); }
+:lang(zh-CN) .app-copy h3 { font-family: "WenKai", "Songti SC", serif; }
+.app-copy p { margin: 0; color: var(--mute); font-size: .92rem; }
+@media (max-width: 44rem) {
+  .wrap { width: min(35rem, calc(100% - 2.3rem)); }
+  .site-header { min-height: 4.3rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 2.7rem 2.3rem; }
+  h1 { font-size: clamp(3.3rem, 11vw, 5.5rem); }
+  .intro p { max-width: 37ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app { transition: none; }
+  .app:hover, .app:focus-visible, .app:active { transform: none; }
+  .app:hover { box-shadow: 0 0 0 2px var(--rust); }
+}
