@@ -91,3 +91,8 @@ nav a:hover, nav a:focus-visible { color: var(--accent); }
 
 .app-cover--storyquest { min-height: 0; aspect-ratio: 2; background: #390b34; }
 .app-cover--storyquest img { object-fit: contain; }
+
+.site-header [aria-current="page"] { color: var(--accent); }
+.studio-works { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; list-style: none; margin: 0; padding: 0; }
+.studio-works a { display: inline-block; padding-block: .55rem; text-underline-offset: .3em; }
+.studio-works a:hover { color: var(--accent); }

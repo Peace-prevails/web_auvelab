@@ -30,7 +30,9 @@ const locale = (() => {
     }
 
     for (const link of document.querySelectorAll("[data-language-page]")) {
-      link.href = link.getAttribute("data-language-page") + (chinese ? "?lang=zh" : "");
+      const [path, fragment] = link.getAttribute("data-language-page").split("#");
+      const separator = path.includes("?") ? "&" : "?";
+      link.href = path + (chinese ? separator + "lang=zh" : "") + (fragment ? "#" + fragment : "");
     }
 
     switchLink.href = chinese ? "?" : "?lang=zh";

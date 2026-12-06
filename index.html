@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181722">
-  <meta name="description" content="Auv Elab is an independent digital studio. Explore our apps, starting with The Mythic Mirror." data-zh-content="Auv Elab 是一个独立数字工作室。来探索我们做的 App，从神话之镜开始。">
+  <meta name="description" content="Auv Elab is an independent digital studio. Explore StoryQuest and The Mythic Mirror." data-zh-content="Auv Elab 是一个独立数字工作室。探索我们的作品 StoryQuest 和神话之镜。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Auv Elab">
   <meta property="og:title" content="Auv Elab — Independent Digital Studio" data-zh-content="Auv Elab · 独立数字工作室">
   <meta property="og:url" content="https://auvelab.com/">
   <link rel="canonical" href="https://auvelab.com/">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
-  <link rel="stylesheet" href="home.css?v=storyquest-situations">
-  <script src="locale.js" defer></script>
+  <link rel="stylesheet" href="home.css?v=site-nav">
+  <script src="locale.js?v=site-nav" defer></script>
   <title data-zh="Auv Elab · 独立数字工作室">Auv Elab — Independent Digital Studio</title>
 </head>
 <body>
@@ -22,8 +22,8 @@
       <span>AUV ELAB</span>
     </a>
     <nav aria-label="Site navigation" data-zh-label="网站导航">
-      <a href="studio.html" data-language-page="studio.html" data-zh="工作室">Studio</a>
-      <a href="/storyquest/">StoryQuest</a>
+      <a href="/#works" data-language-page="/#works" data-zh="作品" aria-current="page">Works</a>
+      <a href="/studio" data-language-page="/studio" data-zh="工作室">Studio</a>
       <a class="language" href="?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文" data-language-switch>中文</a>
     </nav>
   </header>
@@ -34,11 +34,11 @@
       <p data-zh="Auv Elab 制作可以亲手探索的数字作品。从一个问题、一段故事出发，看看会遇见什么。">Auv Elab makes interactive work. Start with a question or a story and see what you find.</p>
     </section>
 
-    <section class="collection" aria-labelledby="apps-title">
+    <section class="collection" id="works" aria-labelledby="apps-title">
       <h2 id="apps-title" data-zh="作品">Works</h2>
       <ul class="apps">
         <li>
-          <a class="app" href="/storyquest/">
+          <a class="app" href="/storyquest/" data-language-page="/storyquest/">
             <div class="app-cover app-cover--storyquest">
               <img src="/assets/storyquest-situations-v3.webp" width="1440" height="720" alt="">
             </div>
@@ -50,7 +50,7 @@
           </a>
         </li>
         <li>
-          <a class="app" href="mythic-mirror.html" data-language-page="mythic-mirror.html">
+          <a class="app" href="/mythic-mirror" data-language-page="/mythic-mirror">
             <div class="app-cover">
               <img src="assets/olympus.webp" width="1400" height="934" alt="">
             </div>
