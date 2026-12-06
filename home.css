@@ -88,3 +88,6 @@ nav a:hover, nav a:focus-visible { color: var(--accent); }
   .app, .app-cover img { transition: none; }
   .app:hover, .app:active, .app:focus-visible, .app:hover img, .app:focus-visible img { transform: none; }
 }
+
+.app-cover--storyquest { min-height: 0; aspect-ratio: 2; background: #390b34; }
+.app-cover--storyquest img { object-fit: contain; }
