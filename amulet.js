@@ -38,7 +38,7 @@ function renderCharm(key, answers) {
   plate.style.setProperty("--mark-height", `${spacing}%`);
   for (const [slot, file] of Object.entries(images)) {
     const image = plate.querySelector(`.amulet-${slot}`);
-    const src = `assets/amulets/${file}.png`;
+    const src = `/assets/amulets/${file}.png`;
     if (image.getAttribute("src") !== src) image.src = src;
   }
   document.getElementById("amulet-name").textContent = locale(...trait.name);
