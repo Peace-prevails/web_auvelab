@@ -118,7 +118,7 @@ let activeView = "home";
 let galleryOpener;
 
 function portrait(key) {
-  return `assets/${key}.webp`;
+  return `/assets/${key}.webp`;
 }
 
 function showView(view, heading) {

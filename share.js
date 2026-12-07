@@ -5,8 +5,7 @@
   button.addEventListener("click", async () => {
     const zh = document.documentElement.lang === "zh-CN";
     const name = document.getElementById("result-title").textContent.trim();
-    const url = new URL("https://auvelab.com/mythic-mirror");
-    if (zh) url.searchParams.set("lang", "zh");
+    const url = new URL(zh ? "/zh/mythic-mirror" : "/mythic-mirror", "https://auvelab.com");
     url.searchParams.set("utm_source", "result_share");
     url.searchParams.set("utm_medium", "social");
     url.searchParams.set("utm_campaign", "mythic_mirror");

@@ -27,4 +27,4 @@ If visitors are scarce, improve distribution and search visibility. If people ar
 
 ## Maintenance
 
-Keep the sitemap aligned with public pages. The current language switch uses client-side translation, so this patch does not claim separate Chinese search indexing or add misleading hreflang tags. Native sharing shares result text and a link to start the quiz; it does not create a persistent public result page.
+Keep the sitemap aligned with public pages. Keep the English and /zh/ HTML pages, reciprocal hreflang links and language switchers in sync. Native sharing shares result text and a link to start the quiz; it does not create a persistent public result page.
