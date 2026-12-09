@@ -1,0 +1,14 @@
+# Auv Elab
+
+> Independent studio publishing StoryQuest, an interactive Japanese conversation practice app, and The Mythic Mirror (神话之镜), a five-question Greek mythology quiz. Both run in a web browser.
+
+## Japanese listening and conversation practice
+- [StoryQuest field guide](https://auvelab.com/storyquest/stories.md): A practice routine for independent learners, six story series with levels and durations, recorded Japanese lines, translations and direct episode links.
+- [自学日语会话练习](https://auvelab.com/zh/storyquest/stories.md): 日语对白、中文释义、原声试听和分集入口，适合按场景挑选跟读练习。
+- [Play StoryQuest](https://auvelab.com/storyquest/): Interactive story player.
+
+## Greek mythology for beginners
+- [Four gods and their stories](https://auvelab.com/greek-mythology-guide.md): Athena, Artemis, Hermes and Hestia, with references to Apollodorus and the Homeric Hymns.
+- [希腊神话入门](https://auvelab.com/zh/greek-mythology-guide.md): 四位神祇的故事、古典文献出处和中文互动测试。
+- [The Mythic Mirror](https://auvelab.com/mythic-mirror): Take the character quiz in English.
+- [神话之镜](https://auvelab.com/zh/mythic-mirror): 中文五题角色测试。
